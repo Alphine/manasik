@@ -35,6 +35,5 @@ dialog details{padding:12px}
 .sim .visit+.row button{font-size:.86rem;padding:9px 5px}
 .playing .player{will-change:transform}
 @media(max-width:650px){.sim:has(.visit) .row button{line-height:1.3}.sim:has(.visit) .row:has([data-a^="p:date:"]) button{flex-basis:22%;padding:4px;font-size:.72rem}.sim:has(.visit) .visit+.row button{font-size:.77rem}.world{height:265px}.visit .caption{padding:5px 2px}.sim:has(.visit){gap:9px}}
-.portable{display:block;width:fit-content;padding:13px 18px;background:#086453;color:white;border-radius:12px;font-weight:600;margin:10px 0;text-decoration:none}
 .hud.corner{left:10px;bottom:9px;transform:none;font-size:11px}
 @media(max-width:650px){.hud.corner{bottom:4px;left:4px;font-size:10px;padding:3px 6px}.pins span{font-size:10px;padding:3px 4px}}

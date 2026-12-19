@@ -77,6 +77,10 @@ export function perspective(canvas,scene,camera,evening){
   for(let r of [1,512,1,512])for(let i=2*r;i<shadow.length-2*r;i++)shadow[i]=(shadow[i-r]+shadow[i]*2+shadow[i+r])/4
   w=h=0
  }
+ function blend(a,b,t){
+  let q=256-t
+  return ((((a&0xff00ff)*q+(b&0xff00ff)*t)>>>8)&0xff00ff)|((((a&65280)*q+(b&65280)*t)>>>8)&65280)
+ }
  function floorFX(moving){
   const main=buf,dist=depth,W=w,H=h
   w=Math.ceil(W/5);h=Math.ceil(H/5)
@@ -96,25 +100,27 @@ export function perspective(canvas,scene,camera,evening){
    let t=(1-2*y/h)/F,d=(e[9]-t*e[5])/p.y
    if(d<.022)continue
    const X=p.x+(e[4]*t-e[8])/d,Z=p.z+(e[6]*t-e[10])/d
+   const sy=y*mh/h,iy=Math.floor(sy),row=iy*mw,next=Math.min(iy+1,mh-1)*mw,ty=(sy-iy)*256|0
    for(let x=0,j=y*w;x<w;x++,j++){
     if(Math.abs(depth[j]-d)>d*.003)continue
     let u=(2*x-w)/(h*F*d),xx=X+u*e[0],zz=Z+u*e[2]
-    let shade=shadow[(256+xx*8|0)+512*(256+zz*8|0)]||0
-    let i=Math.min(mw-1,x*mw/w|0)+mw*Math.min(mh-1,y*mh/h|0)
-    const c=main[j],v=mirror[i],v2=mirror[i+mw]||v,v3=mirror[i-mw]||v
-    let glint=.17+Math.min(.14, .014/d)
+    let shade=Math.max(Math.abs(xx),Math.abs(zz))<32?shadow[(256+xx*8|0)+512*(256+zz*8|0)]:0
+    let sx=x*mw/w,ix=Math.floor(sx),end=Math.min(ix+1,mw-1),tx=(sx-ix)*256|0
+    const c=main[j],v=blend(blend(mirror[row+ix],mirror[row+end],tx),blend(mirror[next+ix],mirror[next+end],tx),ty)
+    let glint=scene.userData.dry?0:.17+Math.min(.14, .014/d)
     let k=(1-glint)*(1-.00085*shade)
     if(!moving)k-=.033*Math.pow(Math.abs(Math.sin(xx*4+zz*2+Math.sin(zz*4)+.1*Math.sin(xx*13))),14)
-    const a=glint*.5,b=a*.5
-    main[j]=0xff000000|((c&255)*k+(v&255)*a+((v2&255)+(v3&255))*b)|(((c>>>8&255)*k+(v>>>8&255)*a+((v2>>>8&255)+(v3>>>8&255))*b)<<8)|(((c>>>16&255)*k+(v>>>16&255)*a+((v2>>>16&255)+(v3>>>16&255))*b)<<16)
+    main[j]=0xff000000|((c&255)*k+(v&255)*glint)|(((c>>>8&255)*k+(v>>>8&255)*glint)<<8)|(((c>>>16&255)*k+(v>>>16&255)*glint)<<16)
    }
   }
  }
+ let motionWidth=800,samples=0,cost=0
  function draw(moving){
+  const start=performance.now()
   const W=canvas.clientWidth,H=canvas.clientHeight
   if(!W||!H)return
   camera.aspect=W/H;camera.updateProjectionMatrix();camera.updateMatrixWorld()
-  let scale=gpu?Math.min(devicePixelRatio,1.75):Math.min(1.6,(moving?640:1520)/Math.max(W,H))
+  let scale=gpu?Math.min(Math.max(1.25,devicePixelRatio),2,Math.sqrt(3200000/(W*H))):Math.min(2.25,(moving?motionWidth:2160)/Math.max(W,H),Math.sqrt(2450000/(W*H)))
   let width=Math.round(W*scale),height=Math.round(H*scale)
   if(gpu){if(width!==w||height!==h)gpu.setSize(w=width,h=height,false);release.render(camera,w,h);return}
   if(!shadow){scene.updateMatrixWorld();bake()}
@@ -127,10 +133,10 @@ export function perspective(canvas,scene,camera,evening){
   scene.traverseVisible(renderObject)
   floorFX(moving)
   // Software mode: subtle contact shading and atmospheric extinction.
-  if(!moving){
+  {
    for(let y=2;y<h-2;y++)for(let x=2,j=y*w+2;x<w-2;x++,j++){
     if(!depth[j])continue
-    let c=buf[j],d=depth[j],fog=Math.min(.31,.004/d),occ=0
+    let c=buf[j],d=depth[j],fog=Math.min(.42,.00017/(d*d+.00026)),occ=0
     if(depth[j-2*w]>d*1.075)occ++
     if(depth[j-2]>d*1.075)occ++
     if(depth[j+2]>d*1.075)occ++
@@ -139,6 +145,63 @@ export function perspective(canvas,scene,camera,evening){
    }
   }
   ctx.putImageData(image,0,0)
+  if(moving){
+   cost+=performance.now()-start
+   if(++samples===12){
+    if(cost>456)motionWidth=Math.max(560,motionWidth-120)
+    else if(cost<208)motionWidth=Math.min(1160,motionWidth+120)
+    samples=cost=0
+   }
+  }
  }
- return {draw,dispose(){release?.dispose();scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});gpu?.dispose()},webgl:!!gpu}
+ async function headset(points,index,done,switchPoint){
+  const session=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor']})
+  const rig=new T.Group(),eye=new T.PerspectiveCamera(78,1,.05,190),bg=scene.background
+  rig.add(eye);scene.add(rig)
+  scene.background=new T.Color(evening?0x584461:0xbbdef2)
+  const reset=()=>{
+   switchPoint(index)
+   let [,x,z,X,Z]=points[index]
+   rig.position.set(x,0,z);rig.rotation.y=-Math.atan2(X-x,z-Z)
+  }
+  reset()
+  gpu.xr.enabled=true;gpu.xr.setReferenceSpaceType('local-floor')
+  session.addEventListener('select',()=>{index=(index+1)%points.length;reset()})
+  session.addEventListener('end',()=>{
+   gpu.setAnimationLoop(null);gpu.xr.enabled=false;scene.remove(rig);scene.background=bg;release.xr(false);done()
+  },{once:true})
+  try{
+   await gpu.xr.setSession(session)
+   release.xr(true)
+   gpu.setAnimationLoop(()=>gpu.render(scene,eye))
+  }catch(err){await session.end();throw err}
+ }
+ return {draw,headset,dispose(){release?.dispose();scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});gpu?.dispose()},webgl:!!gpu}
+}
+
+// Keep input targets independent from rendered angles. Snap on teleport.
+export function glide(reduce=false){
+ let state
+ return {
+  reset(){state=null},
+  step(yaw,pitch,zoom,dt){
+   if(!state||reduce)return state={yaw,pitch,zoom,busy:false}
+   const a=yaw-state.yaw,dx=Math.atan2(Math.sin(a),Math.cos(a)),dy=pitch-state.pitch,dz=zoom-state.zoom
+   const left=Math.exp(-19*dt),busy=Math.max(Math.abs(dx),Math.abs(dy),Math.abs(dz)*.06)>.00045
+   return state=busy?{yaw:yaw-dx*left,pitch:pitch-dy*left,zoom:zoom-dz*left,busy}:{yaw,pitch,zoom,busy}
+  }
+ }
+}
+export function focusMode(root){
+ const btn=document.createElement('button')
+ btn.className='wfocus'
+ btn.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/><circle cx="12" cy="12" r="3"/></svg><span>Fokus</span>'
+ function update(active){
+  btn.setAttribute('aria-pressed',String(active))
+  btn.setAttribute('aria-label',btn.title=active?'Tampilkan kontrol':'Mode fokus')
+  btn.lastElementChild.textContent=active?'Kontrol':'Fokus'
+ }
+ update(false)
+ btn.onclick=()=>update(root.classList.toggle('focused'))
+ root.querySelector('.wgrow').after(btn)
 }

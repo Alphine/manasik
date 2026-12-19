@@ -78,3 +78,38 @@ for(const [k,[name,city,short,points]] of tours.entries()){
  light.dispose()
 }
 console.log('12 viewpoints, mesh buffers and material setup OK')
+
+import {itinerary,accessible,geoPoint} from './dist/pilgrimage.js'
+import {districts} from './dist/osm.js'
+import {atlas} from './dist/atlas.js'
+import './dist/vr.js'
+let count360=0
+const fakeCtx=new Proxy({},{get:(o,k)=>o[k]??(()=>{})})
+assert.equal(itinerary.length,9)
+for(const [id,stop] of itinerary.entries()){
+ const [lat,lon,r,features]=districts[stop[2]]
+ assert(features.length>0&&features.every(a=>a.every(Number.isFinite)&&a.length%2===1))
+ for(const [j,p] of stop[4].entries()){
+  const mode=stop[3]
+  assert(accessible(mode,p[1],p[2]))
+  assert(geoPoint(stop,j).every(x=>Math.abs(x)<r))
+  const scene=landscape(mode,false,false,j)
+  scene.animate(2,true)
+  scene.scene.traverse(o=>{if(o.isMesh)assert(o.geometry.attributes.position.array.every(Number.isFinite))})
+  for(const tilt of [false,true])atlas({width:840,height:490,getContext:()=>fakeCtx},id,j,1,tilt)
+  count360++
+ }
+}
+assert.equal(count360,26)
+console.log(count360,'360° stops, OSM layers, coordinate bounds and geometry OK')
+import {glide} from './dist/perspective.js'
+import {readFileSync as loadSource} from 'node:fs'
+const lensTest=glide()
+lensTest.step(3.13,0,55,0)
+let result=lensTest.step(-3.13,.5,72,.016)
+assert(result.busy && Math.abs(result.yaw)>3 && result.zoom>55 && result.zoom<72)
+for(let j=0;j<60;j++)result=lensTest.step(-3.13,.5,72,.016)
+assert.deepEqual(result,{yaw:-3.13,pitch:.5,zoom:72,busy:false})
+lensTest.reset()
+assert(!lensTest.step(0,0,0,.01).busy)
+assert(!loadSource(new URL('./dist/app.js',import.meta.url),'utf8').includes('Unduh aplikasi offline'))

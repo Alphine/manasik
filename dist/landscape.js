@@ -1,3 +1,4 @@
+import {valley} from './pilgrimage.js'
 import {court} from './courts.js'
 import * as T from './three.module.min.js'
 import {build} from './engine.js'
@@ -13,14 +14,17 @@ function gallery(count,depth,level){
   box(x,h,z,.71,.46,.76,0xd0b99b)
   box(x,h+2.29,z,.83,.19,.86,gold)
   if(i===count)break
-  for(let j=0;j<10;j++){
-   let P=(k,y=0)=>[x+2-1.77*Math.cos(k*pi/10),h+2.46+1.49*Math.sin(k*pi/10)+y,z+.34]
+  for(let j=0;j<16;j++){
+   let P=(k,y=0)=>[x+2-1.77*Math.cos(k*pi/16),h+2.46+1.49*Math.sin(k*pi/16)+y,z+.34+(y?.018:0)]
    let a=P(j),b=P(j+1)
    quad(a,b,[b[0],h+4.25,z+.34],[a[0],h+4.25,z+.34],iv,1)
-   quad(a,b,P(j+1,.13),P(j,.13),gold,.9)
+   quad(P(j,.012),P(j+1,.012),P(j+1,.12),P(j,.12),gold,.95)
+   quad(a,b,P(j+1,.012),P(j,.012),0x845333,.85)
    quad(a,b,[b[0],b[1],z-.37],[a[0],a[1],z-.37],0xbba584,.8)
   }
-  box(x+2,h+3.15,z,.05,.92,.05,gold)
+  box(x+2,h+3.15,z,.035,.85,.035,gold)
+  drum(x+2,h+3.166,z,.19,.125,gold,8,.046)
+  drum(x+2,h+2.73,z,.044,.12,gold,8,.165)
   drum(x+2,h+2.85,z,.14,.32,0xffda76,6,.17)
   if(level===1)for(let k=0;k<6;k++)box(x+k*.67,h+4.45,z,.36,.46,.57,iv)
  }
@@ -70,7 +74,7 @@ function skyline(){
 }
 function pilgrim(woman,main,tour){
  const group=new T.Group(),skin=0xb87b59,cloth=woman?0x283d47:0xfffcf3
- let {box,drum,mesh}=build()
+ let {box,drum,mesh,quad}=build()
  drum(0,.24,0,.323,.81,cloth,12,.24,.8)
  drum(0,.97,0,.255,.39,cloth,10,.304,.66)
  drum(0,1.34,0,.3,.105,cloth,12,.16,.65)
@@ -88,7 +92,7 @@ function pilgrim(woman,main,tour){
   drum(0,.93,0,.28,.085,0xe7dfcf,12,.277,.74)
  }
  if(main){
-  for(let k=0;k<23;k++)box(-.24+k*.022,1.426-k*.023,.183,.069,.045,.023,gem)
+  quad([-.27,1.417,.199],[-.216,1.455,.199],[.235,1.01,.212],[.154,1.01,.212],gem,.95)
   box(.204,.78,.2,.28,.255,.105,gem);box(.204,.918,.256,.28,.023,.012,gold)
  }
  group.add(mesh())
@@ -108,10 +112,11 @@ function pilgrim(woman,main,tour){
  const shade=shadow.mesh();group.add(shade)
  return {group,pose(x,z,yaw,phase,weight){group.position.set(x,.035+Math.abs(Math.sin(phase))*.035*weight,z);group.rotation.y=-yaw;shade.position.y=-group.position.y;for(let [sign,A,L] of limbs){A.rotation.x=-sign*Math.sin(phase)*.35*weight-.13;L.rotation.x=sign*Math.sin(phase)*.57*weight}}}
 }
-export function landscape(mode,one,woman){
+export function landscape(mode,one,woman,stop=0){
  const tour=mode>=3;if(mode===3)mode=0
  const scene=new T.Scene(),main=pilgrim(woman,true,tour),people=[]
- scene.add(mode>=4?court(mode):model(mode,one,false,true),main.group)
+ scene.userData.dry=mode>=7
+ scene.add(mode>=6?valley(mode,stop):mode>=4?court(mode):model(mode,one,false,true),main.group)
  if(mode===0){
   scene.add(skyline())
   for(let i=0;i<4;i++)for(let y=0;y<2;y++){let wall=gallery(8,16,y);wall.rotation.y=i*pi/2;scene.add(wall)}
@@ -153,7 +158,8 @@ export function landscape(mode,one,woman){
    group.visible=show
    if(!show)return
    let a=i*2.4-t*(.105+.005*(i%4)),r=9.6+(i%3)*1.36
-   if(mode>=4)pose(((t*.86+i*6)%36-18)*(i%2?1:-1),i%2?8:2,i%2?pi/2:-pi/2,t*4+i,1)
+   if(mode===7)pose((i%2?1:-1)*1.5,((t+i*4)%24-10)*(i%2?1:-1),i%2?0:pi,t*4+i,1)
+   if(mode>=4&&mode!==7)pose(((t*.86+i*6)%(mode===6?16:36)-(mode===6?8:18))*(i%2?1:-1),i%2?8:2,i%2?pi/2:-pi/2,t*4+i,1)
    if(mode===0)pose(r*Math.cos(a),r*Math.sin(a),a,t*5+i,1)
    if(mode===1)pose(((t*1.12+i*5)%30-15)*(i%2?1:-1),i%2?1.65:-1.65,i%2?pi/2:-pi/2,t*5+i,1)
    if(mode===2)pose(i*4.5-11,6.3,0,0,0)

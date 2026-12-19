@@ -1,6 +1,6 @@
-# Manasik Interaktif 0.6 · Beta privat
+# Manasik Interaktif 0.9 · Beta privat
 
-Demo: https://basyid.dev/manasik/ (konfigurasi nginx: `deploy/nginx-manasik.conf`)
+Demo: https://basyid.dev/manasik/ (konfigurasi nginx: `deploy/nginx-manasik.conf`, penyesuaian paket: `deploy/sesuaikan.py`)
 
 ## Menempatkan di hosting
 
@@ -10,7 +10,7 @@ Paket Deploy berisi kode aplikasi statis lengkap pada tingkat teratas. Untuk pak
 2. Ekstrak isi Deploy langsung di direktori itu. Pastikan index.html sejajar dengan sw.js, data.json, dan semua aset. Hapus arsip ZIP dari hosting setelah ekstraksi. Gunakan alamat HTTPS yang diakhiri garis miring, misalnya https://domain-anda.id/manasik/.
 3. Aktifkan pembatasan akses di hosting bila ingin tetap privat. Salinan ini tidak menyertakan login ChatGPT. Pada server biasa semua berkas web dapat dibaca pengunjung yang memperoleh akses.
 4. Tidak memerlukan Node, PHP, MySQL, API key atau CDN untuk pemakaian. Pastikan .js disajikan sebagai JavaScript, .json sebagai application/json, dan .woff2 sebagai font/woff2. Hindari aturan CMS yang mengarahkan semua aset ke halaman HTML. Gunakan validasi ulang HTTP untuk sw.js dan index.html.
-5. Cek judul Beta 0.6 di Tentang, tombol Jelajah 3D, pilihan 2D, doa terkait, dan penyimpanan setelah muat ulang. Tunggu indikator Siap offline sebelum menguji tanpa jaringan. Menjalankan index.html melalui file lokal tidak didukung. Buka Manasik-3D.html untuk penggunaan langsung tanpa server. Progres berasal dari penyimpanan per browser dan origin, dapat berbeda pada versi file lokal. Pindah domain tidak memindahkan catatan.
+5. Cek judul Beta 0.9 di Tentang, tombol Jelajah 3D, pilihan 2D, doa terkait, dan penyimpanan setelah muat ulang. Tunggu indikator Siap offline sebelum menguji tanpa jaringan. Menjalankan index.html melalui file lokal tidak didukung. Buka Manasik-3D.html untuk penggunaan langsung tanpa server. Progres berasal dari penyimpanan per browser dan origin, dapat berbeda pada versi file lokal. Pindah domain tidak memindahkan catatan.
 
 ## Pengembangan
 
@@ -33,7 +33,7 @@ Gerakkan joystick atau tekan WASD atau tombol arah. Seret layar untuk menoleh, t
 
 Modul walk.js menangani interaksi, track.js menghitung pergerakan, landscape.js menyusun lingkungan dan perspective.js menggambar tampilan. Jalankan node test.mjs dan node verify.mjs untuk memeriksa aplikasi, kemudian python portable.py untuk membuat ulang berkas tunggal.
 
-## Tur pelataran 0.6
+## Tur pelataran 0.9
 
 Beranda dan Latihan 3D menyediakan kartu Masjidil Haram, Masjid Nabawi dan Masjid Al-Aqsa. Gunakan Info untuk memilih salah satu dari empat titik pandang per masjid. Tombol Kembali membuka titik sebelumnya. Ketuk peta untuk berpindah antara tur bebas dan latihan. Tur tidak menambah hitungan ibadah. Saat masuk kembali, tur membuka titik pandang terakhir. Semua lokasi berupa model eksterior ilustratif tanpa skala survei.
 
@@ -44,3 +44,30 @@ Referensi arsitektur
 - [Masjidil Haram](https://saudipedia.com/en/grand-mosque)
 - [Masjid Nabawi](https://saudipedia.com/en/the-prophet%22s-mosque)
 - [Kompleks Al-Aqsa](https://visitpalestine.ps/destinations/jerusalem-2/jerusalem-religious-and-historical-sites/noble-sanctuary/)
+
+## Kunjungan virtual 360° tanpa headset
+
+Di Beranda atau Latihan 3D tekan Kunjungan virtual. Tur dibuka di Masjidil Haram. Ketuk nama lokasi di kiri atas untuk berpindah ke salah satu dari sembilan lokasi. Info menampilkan pilihan titik pandang. Seret untuk menoleh, gunakan joystick atau WASD untuk berjalan, panah untuk melihat dan roda mouse untuk zoom. Putar 360° melakukan satu putaran otomatis.
+
+Sensor gerak bersifat opsional dan memerlukan browser serta izin yang mendukung. Gunakan HTTPS untuk sensor dan WebXR. Jika tidak ada sensor, lanjutkan dengan seret layar. Dalam menu ☰ pilih Headset VR hanya bila menggunakan perangkat WebXR dengan WebGL2. Tombol pilih pada pengontrol memindahkan titik dalam lokasi yang sama. Ganti lokasi melalui layar biasa setelah mengakhiri sesi VR.
+
+Peta kawasan memuat jalan dan bangunan dari osm.js. Lihat LICENSE-osm.txt untuk lisensi ODbL, sumber dan format basis data. Peta menunjukkan objek atau area acuan dan tidak membaca GPS. Ketinggian sebagian bangunan diperkirakan. Pemandangan pejalan kaki adalah model artistik dengan jarak disederhanakan, terpisah dari peta geografis. Bukan foto lapangan atau panduan navigasi. Miqat yang dicontohkan hanya Dzul Hulaifah. Tur Nabawi dan Al-Aqsa terpisah dari urutan haji.
+
+## Real View 0.9
+
+Di beranda pilih Real View, lalu pilih lokasi dan foto. Tombol Jelajah simulasi 360° membuka tur Three.js di kawasan tersebut. Di dalam tur, menu ☰ menyediakan tombol Real View. Peta OpenStreetMap menampilkan objek acuan. Posisi kamera foto koleksi tidak diukur.
+
+MapillaryJS 4.1.2 dari paket npm mapillary-js dimuat secara lokal. Provider foto lokal di real.js menyediakan 13 foto Wikimedia Commons untuk sembilan kawasan tanpa akun atau token. Foto bersifat dokumenter dan dapat berasal dari tahun yang berbeda. Lihat dist/LICENSE-photos.txt dan dist/LICENSE-mapillary.txt. Foto koleksi tidak mencakup panorama bola penuh. Masukkan foto equirectangular 2:1 milik sendiri di panel Mapillary online & foto sendiri. File diproses di perangkat. Mode putar panorama memerlukan WebGL.
+
+### Pencarian foto platform Mapillary
+
+1. Daftarkan aplikasi di [portal pengembang Mapillary](https://www.mapillary.com/dashboard/developers) dan ambil client access token.
+2. Uji melalui kolom token di Real View. Pilih titik lalu tekan Cari di Mapillary. Nilai input berada di memori tab sampai dihapus atau halaman dimuat ulang. Jangan gunakan client secret atau token pengguna.
+3. Untuk mengaktifkan akses bersama, isi clientToken di dist/mapillary-config.js dengan token klien publik. Isi berkas ini terlihat oleh pengunjung. Perbarui versi cache di dist/sw.js untuk pembaruan deployment lama dan jalankan python portable.py jika berkas portabel perlu ikut diperbarui.
+4. Pencarian memeriksa hingga 100 hasil di sekitar titik, menyaring hingga 250 m dan menampilkan hingga 15 pilihan dengan prioritas panorama. Periksa kecocokan foto secara manual. Foto jaringan tidak disertakan dalam ZIP. Tanpa token atau koneksi, koleksi bawaan, tur simulasi, dan peta lokal tetap tersedia.
+
+Uji lokal dengan node test.mjs dan node verify.mjs. Periksa pula navigasi langsung, lisensi sumber dan cakupan panorama setelah memasukkan token aktif.
+
+## Tur 0.9
+
+Tombol Fokus menyembunyikan panel di Jelajah 3D dan Kunjungan Virtual. Tekan Kontrol untuk mengembalikannya. Kamera meredam perubahan sudut dan zoom kecuali bila preferensi kurangi gerakan aktif saat tur dibuka. Jalur CPU menyesuaikan resolusi menurut waktu gambar dan merender ulang saat diam. Ornamen bersifat ilustratif. Tombol unduh HTML di Tentang telah dihapus. Cache aplikasi dan ekspor data profil tetap tersedia.

@@ -1,0 +1,13 @@
+Map data © OpenStreetMap contributors
+https://www.openstreetmap.org/copyright
+The derived database in osm.js and landmark coordinates are available under
+the Open Database License (ODbL) 1.0.
+https://opendatacommons.org/licenses/odbl/1-0/
+Download the database directly as osm.js beside index.html. The portable HTML
+also contains the same data after "export const districts" with export removed.
+Data retrieved via api.openstreetmap.org/api/0.6/map on 2026-12-19.
+Each district is [latitude, longitude, radius in metres, features].
+Each feature is [kind, east, south, east, south, ...] in local metres.
+Positive kind is building height in metres, estimated where unavailable.
+0 pedestrian or path, -1 local road, -2 other road, -3 rail.
+Geometry is simplified and partial. This is educational material only.

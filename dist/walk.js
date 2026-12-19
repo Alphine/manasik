@@ -1,7 +1,7 @@
 import {tours} from './courts.js'
 import * as T from './three.module.min.js'
 import {landscape} from './landscape.js'
-import {perspective} from './perspective.js'
+import {perspective,glide,focusMode} from './perspective.js'
 import {track,angle0,pass,spawn,tau} from './track.js'
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),pi=Math.PI
 const paths=['Tawaf','Sa’i','Jumrah'],locations=['Mataf','Shafa – Marwa','Mina']
@@ -18,13 +18,15 @@ export function explore({s,save,modal,ref,close,initial=0}){
  <div class="wfoot"><div class="stick" aria-label="Joystick"><i></i></div>
  <div class="wkeys">W A S D　•　Geser untuk melihat　•　V Kamera</div>
  <section class="wactions"><div><button data-w="doa">Doa</button><button data-w="align">Arahkan</button></div><button class="wgo" data-w="go"></button></section></div>`
+ const lens=glide(matchMedia('(prefers-reduced-motion: reduce)').matches)
+ focusMode(root)
  document.body.append(root);document.body.classList.add('walking')
  const $=q=>root.querySelector(q),canvas=$('.land'),stick=$('.stick'),dial=$('.wmap canvas'),ctx=dial.getContext('2d'),go=$('.wgo'),dialog=document.querySelector('dialog')
  const ac=new AbortController(),on=(el,k,f,o={})=>el.addEventListener(k,f,{...o,signal:ac.signal})
  const cam=new T.PerspectiveCamera(63,1,.06,170)
  let m=initial,day=s.exDay||11,one,sim,vr,q,key,total,frame,last=0,phase=0,dist=4.7,pitch=.23,yaw=0,face=0,first=!!s.exFirst,keys={},xJoy=0,yJoy=0,joyId=null,drag=null,auto=false,dirty=true,fast=false,tm,dtSave=0,time=0,cast=null,oldLabel='',paused=false
  const tour=()=>m>=3,entry=()=>tours[m-3],point=()=>entry()[3][q.n],guided=()=>!tour()&&!s.freeMode
- function jump(n){
+ function jump(n){lens.reset()
   const previous=q.n
   q.n=(n+entry()[3].length)%entry()[3].length
   const [name,x,z,X,Z]=point()
@@ -44,7 +46,7 @@ export function explore({s,save,modal,ref,close,initial=0}){
  function halt(){clear();auto=false;saveNow();display()}
  function pop(title,html){halt();modal(title,html)}
  function destroy(){cancelAnimationFrame(frame);clearTimeout(tm);saveNow();ac.abort();vr?.dispose();root.remove();document.body.classList.remove('walking');close()}
- function load(id,d=day,reset=false){
+ function load(id,d=day,reset=false){lens.reset()
   if(q)saveNow()
   clear();notify("");auto=false;cast=null;vr?.dispose();m=id;day=d;one=m===2&&day===10;total=m===2&&!one?21:7
   key=[s.type,s.gender,m,m===2?day:0,tour()||!!s.freeMode].join('/')
@@ -163,16 +165,17 @@ export function explore({s,save,modal,ref,close,initial=0}){
   time+=dt
   if(m===0&&guided()&&q.n<7)$('.wbar i').style.width=(100*(q.n+clamp(q.arc/tau,0,1))/total)+'%' 
   const animate=!s.quiet&&vr.webgl&&!matchMedia('(prefers-reduced-motion: reduce)').matches
-  if(!moving&&!dirty&&!fast&&!animate)return
-  const running=moving||!!drag||animate
+  const view=lens.step(yaw,pitch,dist,dt)
+  const running=moving||view.busy||animate
+  if(!running&&!dirty&&!fast)return
   fast=running;dirty=false
   sim.route.visible=!s.hidePath;sim.main.group.visible=!first
   sim.main.pose(q.x,q.z,face,phase,moving&&!cast?1:0);sim.animate(time,!s.quiet)
-  let d=first?0:dist
-  for(let t=.2;t<=d;t+=.2)if(!pass(m,q.x-Math.sin(yaw)*t,q.z+Math.cos(yaw)*t)){d=Math.max(.32,t-.23);break}
+  let d=first?0:view.zoom
+  for(let t=.2;t<=d;t+=.2)if(!pass(m,q.x-Math.sin(view.yaw)*t,q.z+Math.cos(view.yaw)*t)){d=Math.max(.32,t-.23);break}
   if(d<1.08)sim.main.group.visible=false
-  cam.position.set(q.x-d*Math.sin(yaw),first||d<1.08?1.63:1.58+d*.37,q.z+d*Math.cos(yaw))
-  cam.rotation.set(-pitch,-yaw,0,'YXZ')
+  cam.position.set(q.x-d*Math.sin(view.yaw),Math.max(1.63,1.58+d*.37),q.z+d*Math.cos(view.yaw))
+  cam.rotation.set(-view.pitch,-view.yaw,0,'YXZ')
   cam.fov=(tour()?(first?86:77):(first?75:64))+(canvas.clientWidth<canvas.clientHeight?12:0)
   vr.draw(running);map();display()
  }
@@ -185,7 +188,7 @@ export function explore({s,save,modal,ref,close,initial=0}){
   dialog.querySelector('#wapply').onclick=()=>{dialog.querySelectorAll('[data-opt]').forEach(e=>s[e.dataset.opt]=e.checked);dialog.close();load(m)}
   dialog.querySelector('#wreset').onclick=()=>{if(confirm('Ulangi latihan di lokasi ini dari awal?')){dialog.close();load(m,day,true)}}
  }
- function flip(){first=!first;if(!tour())pitch=first?.02:.19;dirty=true;display();saveNow()}
+ function flip(){lens.reset();first=!first;if(!tour())pitch=first?.02:.19;dirty=true;display();saveNow()}
  on(root,'click',e=>{
   let a=e.target.closest('[data-w]')?.dataset.w
   if(!a)return

@@ -53,12 +53,28 @@ function kaaba(x,y,z,k){
  block(0,.37,0,6,6.53,6.5,black)
  block(0,6.91,0,5.66,.03,6.16,0x484846)
  for(let [h,w,c] of [[.36,.12,0xa1a09b],[4.89,.07,brass],[5.09,.45,gold],[5.64,.07,gold],[6.75,.08,0x323638]])block(0,h,0,6.045,w,6.545,c)
- for(let i=0;i<14;i++){
-  let f=(i-6.5)/14
-  for(let side of [-1,1]){
-   block(f*6,5.17,3.29*side,.34,.23,.035,brass)
-   block(3.05*side,5.17,f*6.5,.03,.23,.35,brass)
-   if(i%3===0){block(f*6,4.25,3.28*side,.28,.28,.035,gold);block(3.04*side,4.25,f*6.5,.03,.28,.28,gold)}
+ // Stylised embroidery. Small planar motifs keep the cloth silhouette clean.
+ for(let axis of [0,1])for(let side of [-1,1]){
+  const span=axis?6.5:6
+  const point=(u,v,d=.035)=>[x+k*(axis?side*(3+d):u),y+k*v,z+k*(axis?u:side*(3.25+d))]
+  const band=(v,h,c,d=.031)=>quad(point(-span/2,v,d),point(span/2,v,d),point(span/2,v+h,d),point(-span/2,v+h,d),c,1)
+  band(5.135,.35,0x67482b);band(5.06,.035,0xffda86);band(5.55,.028,0xffdd96)
+  band(.48,.05,0x45464a);band(6.69,.032,0x424049)
+  for(let i=0;i<18;i++){
+   let u=span*((i+.5)/18-.5),w=span/38
+   const diamond=(v,r,h,d,c)=>quad(point(u-r,v,d),point(u,v+h,d),point(u+r,v,d),point(u,v-h,d),c,1)
+   diamond(5.31,w,.162,.042,0xffda82)
+   diamond(5.31,w*.68,.097,.051,0x95612e)
+   diamond(5.31,w*.32,.065,.059,0xffe4a2)
+   if(i%4===0 && !(axis&&side>0&&Math.abs(u-1.42)<1.04)){
+    diamond(4.47,.192,.285,.038,gold)
+    diamond(4.47,.14,.196,.05,black)
+    diamond(4.47,.072,.104,.062,0xf1c578)
+   }
+   if(walk){
+    let U=u-w
+    quad(point(U,.55,.004),point(U+.024,.55,.004),point(U+.009,4.87,.004),point(U,4.87,.004),0x20222b,.76)
+   }
   }
  }
  block(3.07,1.2,1.42,.11,3.75,1.86,brass)
@@ -68,10 +84,21 @@ function kaaba(x,y,z,k){
   block(3.23,1.43+i*.85,1.1+j*.65,.04,.72,.58,brass)
   block(3.26,1.5+i*.85,1.1+j*.65,.04,.56,.44,gold)
  }
+ for(let j=0;j<2;j++)for(let i=0;i<3;i++){
+  const ornament=(a,r)=>[x+3.292*k,y+k*(1.78+i*.85+Math.sin(a)*r),z+k*(1.1+j*.65+Math.cos(a)*r)]
+  for(let n=0;n<16;n++)tri(ornament(0,0),ornament(n*pi/8,n%2?.105:.196),ornament((n+1)*pi/8,n%2?.196:.105),n%2?0xffdf8f:0xb47930,1)
+ }
  block(3.22,4.32,1.42,.04,.25,1.45,gold)
  block(0,6.47,-3.7,.44,.25,1.3,gold)
- drum(x+3*k,y+.87*k,z+3.25*k,.25*k,.77*k,0xe1ddd6,12)
- drum(x+3.13*k,y+1*k,z+3.38*k,.15*k,.49*k,coal,10)
+ // Elliptical rim, angled across the corner.
+ const rim=(a,r,d)=>[x+k*(3+d+.245*r*Math.cos(a)),y+k*(1.26+.415*r*Math.sin(a)),z+k*(3.25+d-.245*r*Math.cos(a))]
+ for(let i=0;i<32;i++){
+  const a=i*pi/16,b=(i+1)*pi/16
+  for(const [u,v,D,E,c] of [[1,.92,-.012,.072,0x9d9da0],[.92,.72,.072,.106,0xede7da],[.72,.51,.106,.08,0xb7b7b5],[.51,.43,.08,.045,0x767471]]){
+   quad(rim(a,u,D),rim(b,u,D),rim(b,v,E),rim(a,v,E),c,.84+.22*Math.cos(a-.7))
+  }
+  tri(rim(a,.43,.045),rim(b,.43,.045),rim(0,0,.039),coal,.7)
+ }
 }
 if(mode===0){
  if(!walk){arcade(-14,18,3.8,5);arcade(-14,18,3.8,5,5.3)
@@ -87,7 +114,24 @@ if(mode===0){
   box(3.14*Math.cos(a),1.01,-3.1+3.14*Math.sin(a),.36,.095,.46,stone,a+pi/2)
  }
  disc(5.5,-1,1.23,.72)
- for(let [y,r,h,c,t] of [[0,.79,.39,iv,.79],[.39,.6,1.54,gold,.6],[1.94,.68,.18,brass,.68],[2.12,.61,.63,gold,.13]])drum(5.6,y,-1,r,h,c,8,t)
+ for(let [y,r,h,c,t] of [[0,.79,.29,iv,.79],[.29,.79,.1,stone,.66],[.39,.66,.16,brass,.66],[.55,.66,.09,gold,.61],[.64,.58,1.22,0x615245,.58],[1.86,.61,.09,gold,.68],[1.95,.68,.09,brass,.68],[2.04,.68,.08,0xffcf71,.61]])drum(5.6,y,-1,r,h,c,8,t)
+ for(let i=0;i<8;i++){
+  const a=i*pi/4,b=a+pi/4
+  const grille=(t,h)=>[5.6+.61*((1-t)*Math.cos(a)+t*Math.cos(b)),h,-1+.61*((1-t)*Math.sin(a)+t*Math.sin(b))]
+  drum(...grille(0,.62),.044,1.26,gold,8)
+  for(let j=0;j<5;j++){
+   let h=.65+j*.24
+   for(let sign of [1,-1]){
+    let start=sign===1?0:1
+    quad(grille(start,h),grille(start,h+.033),grille(1-start,h+.24),grille(1-start,h+.207),0xffcb68,.86)
+   }
+  }
+ }
+ for(let j=0;j<10;j++){
+  let a=j*pi/20,b=a+pi/20
+  drum(5.6,2.12+.49*Math.sin(a),-1,.61*Math.cos(a),.49*(Math.sin(b)-Math.sin(a)),gold,32,.61*Math.cos(b))
+ }
+ drum(5.6,2.6,-1,.062,.18,brass,12,.029)
  if(!walk){const start=Math.atan2(3.25,3)
  ring(0,.034,0,8.69,1.38,0xb6ded1);ring(0,.052,0,8.73,.058,teal);ring(0,.052,0,7.34,.058,teal)
  for(let j=0;j<16;j++){let a=start-j*tau/16;arrow(8*Math.cos(a),8*Math.sin(a),a-pi/2)}
