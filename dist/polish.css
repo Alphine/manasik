@@ -9,7 +9,7 @@ nav .on{box-shadow:inset 0 0 0 1px #16836918}
 .brand{font-size:1.43rem;letter-spacing:-.65px}
 .tools{gap:10px}.tools button{border-radius:16px}
 main{padding-top:25px}
-.hero{background:linear-gradient(90deg,#043d37 3%,#043d37fc 22%,#043d37c9 37%,#043d3733 56%,transparent 72%),url(hero.png) right center/83% auto no-repeat,#043d37;padding:32px 44px;position:relative;isolation:isolate;box-shadow:0 10px 30px #0c443710}
+.hero{background:linear-gradient(90deg,#043d37 3%,#043d37fc 22%,#043d37c9 37%,#043d3733 56%,transparent 72%),url(hero.webp) right center/83% auto no-repeat,#043d37;padding:32px 44px;position:relative;isolation:isolate;box-shadow:0 10px 30px #0c443710}
 .hero:after,.pagehead:after{content:'';position:absolute;inset:0;background:url(weave.svg);opacity:.12;mask-image:linear-gradient(110deg,black,transparent 42%);z-index:-1;pointer-events:none}
 .hero .kicker{display:flex;align-items:center;gap:11px;font-size:.72rem;letter-spacing:2.5px}
 .kicker span{font-size:1.55rem;line-height:1}.kicker:after{content:'';width:58px;height:1px;background:linear-gradient(90deg,#dcb66a,transparent)}
@@ -26,7 +26,7 @@ h2{font-size:1.85rem;letter-spacing:-.035em}
 .shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:29px}
 .shortcut{border-radius:18px;overflow:hidden;display:flex;justify-content:flex-start;text-align:left;gap:14px;padding:0 13px 0 0;min-height:98px;position:relative}
 .art{overflow:hidden;position:relative;display:block;background:#b0cec1}
-.art:before{content:"";position:absolute;width:100%;height:auto;aspect-ratio:3/2;top:50%;left:50%;transform:translate(-50%,-50%);background-image:url(scenes.png);background-size:203% auto;background-position:.4% .5%;transition:transform .42s}
+.art:before{content:"";position:absolute;width:100%;height:auto;aspect-ratio:3/2;top:50%;left:50%;transform:translate(-50%,-50%);background-image:url(scenes.webp);background-size:203% auto;background-position:.4% .5%;transition:transform .42s}
 .art1:before{background-position:99.6% .5%}.art2:before{background-position:.4% 99.5%}.art3:before{background-position:99.6% 99.5%}
 .shortcut .art{flex:none;width:34%;align-self:stretch}
 .shortcut:not(.gallery *) .art:before{width:162%;min-width:154px}
@@ -97,7 +97,7 @@ main{padding-top:14px}
 .tools{gap:4px}.tools button{border:0;min-width:40px}
 nav button{padding:9px 4px;font-size:.72rem;gap:5px}
 nav{padding-top:5px;padding-bottom:max(5px,env(safe-area-inset-bottom))}
-.hero{background:linear-gradient(0deg,#053f39 0%,#053f39 33%,#053f39d6 50%,transparent 78%),url(hero.png) 81% top/auto 239px no-repeat,#053f39;padding:158px 20px 21px;border-radius:21px}
+.hero{background:linear-gradient(0deg,#053f39 0%,#053f39 33%,#053f39d6 50%,transparent 78%),url(hero.webp) 81% top/auto 239px no-repeat,#053f39;padding:158px 20px 21px;border-radius:21px}
 .hero:after{mask-image:linear-gradient(0deg,#000,transparent 60%)}
 .hero .kicker{font-size:.62rem;letter-spacing:1.8px;gap:8px}
 .hero h1{font-size:2.28rem;margin:6px 0 9px}

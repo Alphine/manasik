@@ -97,4 +97,4 @@ if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').then(
  const banner=document.createElement('div');banner.id='updateApp';banner.innerHTML='<span>Versi baru tersedia. Progres tersimpan.</span><button>Perbarui sekarang</button>';document.body.append(banner)
  banner.querySelector('button').onclick=()=>{navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload(),{once:true});r.waiting?.postMessage('activate')}
  }
- offer();r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed')offer()})});return navigator.serviceWorker.ready}).then(async r=>{if(await caches.match('./hero.png')){offline=true;if($('#offline'))$('#offline').textContent=offlineText()}}).catch(()=>{})
+ offer();r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed')offer()})});return navigator.serviceWorker.ready}).then(async r=>{if(await caches.match('./hero.webp')){offline=true;if($('#offline'))$('#offline').textContent=offlineText()}}).catch(()=>{})

@@ -3,7 +3,7 @@ from base64 import b64encode
 import json,re
 d=Path(__file__).parent/'dist'
 def url(t,f):return 'data:'+t+';base64,'+b64encode((d/f).read_bytes()).decode()
-def module(f):return (d/f).read_text()
+def module(f):return (d/f).read_text(encoding='utf-8')
 js=module('app.js').replace("await fetch('data.json').then(r=>r.json())",module('data.json')).replace('src="icon.svg"','src="'+url('image/svg+xml','icon.svg')+'"')
 js=js.split("if('serviceWorker'in navigator)")[0].replace("offline=false","offline=true")
 js=js.replace('Siap offline · beta 0.4','Versi portabel · beta 0.4').replace("Pasang ke layar utama melalui menu peramban.","Versi portabel. Simpan berkas ini untuk digunakan tanpa jaringan.").replace('<a class="portable" href="Manasik-3D.html" download>Unduh aplikasi offline (.html)</a>','')
@@ -14,15 +14,15 @@ for f,exp in [('art','shortcuts,heading,art'),('journey','journey'),('engine','v
 src+=re.sub('^import .*','',js,flags=re.M)
 html=module('index.html')
 css='\n'.join(module(n+'.css') for n in ['style','polish','visit','friendly'])
-for name,mime in [('weave.svg','image/svg+xml'),('scenes.png','image/png'),('hero.png','image/png'),('jakarta.woff2','font/woff2'),('naskh.woff2','font/woff2')]:
- if name.endswith('.png'):
+for name,mime in [('weave.svg','image/svg+xml'),('scenes.webp','image/webp'),('hero.webp','image/webp'),('jakarta.woff2','font/woff2'),('naskh.woff2','font/woff2')]:
+ if name.endswith('.webp'):
   key=name.split('.')[0]
   css=css.replace('url('+name+')','var(--'+key+')')
-  src="""{const bin=atob('"""+b64encode((d/name).read_bytes()).decode()+"""');const img=new Uint8Array(bin.length);for(let i=0;i<img.length;i++)img[i]=bin.charCodeAt(i);document.documentElement.style.setProperty('--"""+key+"""','url('+URL.createObjectURL(new Blob([img],{type:'image/png'}))+')')}
+  src="""{const bin=atob('"""+b64encode((d/name).read_bytes()).decode()+"""');const img=new Uint8Array(bin.length);for(let i=0;i<img.length;i++)img[i]=bin.charCodeAt(i);document.documentElement.style.setProperty('--"""+key+"""','url('+URL.createObjectURL(new Blob([img],{type:'image/webp'}))+')')}
 """+src
  else:css=css.replace('url('+name+')','url('+url(mime,name)+')')
 html=re.sub('<link [^>]+>','',html).replace('<body>','<style>'+css+'</style><body>')
 html=html.replace('<script type=module src="app.js"></script>','<script type=module>'+src.replace('</script','<\\/script')+'</script>')
 for name in ['LICENSE-jakarta.txt','LICENSE-three.txt','LICENSE-naskh.txt']:
  html+='\n<!-- '+module(name)+' -->'
-(d/'Manasik-3D.html').write_text(html)
+(d/'Manasik-3D.html').write_text(html,encoding='utf-8',newline='\n')
