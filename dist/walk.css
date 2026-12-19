@@ -1,0 +1,77 @@
+body.walking{overflow:hidden}
+.explorer{position:fixed;inset:0;z-index:12;overflow:hidden;background:#e8eeec;isolation:isolate;touch-action:none;user-select:none;--pad:clamp(14px,2vw,30px);color:#fff;font-family:Jakarta,system-ui,sans-serif;font-size:16px}
+.sky,.land{position:absolute;inset:0;width:100%;height:100%}
+.sky{background:radial-gradient(ellipse at 68% 18%,#fffefa 0%,#ffefd2 5%,transparent 34%),linear-gradient(#71bbdc,#cee7ef 30%,#fceaca 48%,#f8f2e9)}
+.land{cursor:grab;touch-action:none}
+.land:active{cursor:grabbing}
+.evening .sky{background:radial-gradient(ellipse at 60% 30%,#ffcf85,transparent 38%),linear-gradient(#384164,#ae7380 25%,#ffaf6d 43%,#ffefe3)}
+.evening .land{filter:sepia(.3) brightness(.81) saturate(1.35)}
+.explorer:after{content:"";position:absolute;inset:0;background:linear-gradient(#152d382b,transparent 26%,transparent 70%,#0a251f52);pointer-events:none;z-index:1}
+.explorer button,.wgoal,.stick,.wkeys,.wtoast{border:1px solid #ffffff45;box-shadow:0 4px 16px #182b2b1c;background:#073e37f2;color:#fff;border-radius:15px;backdrop-filter:blur(10px)}
+.explorer button{font-size:14px;padding:10px 17px;min-height:48px;line-height:1.3}
+.explorer button:hover{background:#126655;color:white}
+.wtop,.wfoot,.wgoal,.explorer .wmap,.wtoast{position:absolute;z-index:2}
+.wtop,.wfoot{display:flex;gap:8px;left:var(--pad);right:var(--pad);align-items:center;pointer-events:none}
+.wtop>*:not(.wgrow),.wfoot>*{pointer-events:auto}
+.wtop{top:max(env(safe-area-inset-top),var(--pad))}
+.wgrow{flex:1}
+.explorer [data-w=help]{font-size:20px;min-width:48px;padding:8px}
+.wgoal,.explorer .wmap{top:calc(max(env(safe-area-inset-top),var(--pad)) + 62px)}
+.wgoal{left:var(--pad);padding:16px 20px;max-width:min(290px,58%);pointer-events:none}
+.wgoal strong{font:600 25px Georgia,serif;display:block;margin:5px 0 9px}
+.wgoal small{color:#f7fff9;font-size:13px}
+.wsub{color:#ffdf97;font-size:10px;font-weight:750;letter-spacing:1.3px}
+.wbar{height:4px;background:#ffffff38;border-radius:8px;overflow:hidden;margin-bottom:9px}
+.wbar i{height:100%;display:block;background:#f7d487;border-radius:8px}
+.explorer .wmap{right:var(--pad);border-radius:50%;width:clamp(110px,13vw,165px);padding:0;aspect-ratio:1;overflow:hidden;background:radial-gradient(#185e52ed,#073531f5);border:3px solid #fff9}
+.wmap canvas{width:100%;height:100%;display:block}
+.wfoot{bottom:max(env(safe-area-inset-bottom),var(--pad));justify-content:space-between;align-items:flex-end}
+.stick{width:128px;height:128px;border-radius:50%;background:#0e372977;display:grid;place-items:center;border:2px solid #fffa;touch-action:none;cursor:move}
+.stick i{width:45%;height:45%;border-radius:50%;background:radial-gradient(circle at 45% 30%,#fff,#d9e8e1);box-shadow:0 2px 12px #062b2d55;pointer-events:none}
+.wkeys{font-size:12px;background:#0d3028c4;padding:8px 16px;border-radius:40px}
+.wactions{display:grid;gap:9px;min-width:210px}
+.wactions>div{display:flex;gap:8px}
+.wactions button{flex:1}
+.explorer .wgo{background:#ffe19d;color:#143b33;font-weight:800;min-height:53px;font-size:15px}
+.explorer .wgo:hover{background:#f7ce7f;color:#113a35}
+.wtoast{left:50%;transform:translateX(-50%);bottom:20%;text-align:center;padding:10px 16px;font-size:14px;max-width:85%;width:max-content;pointer-events:none}
+.wtoast:empty{display:none}
+.walkChoices{display:grid;gap:10px}
+.walkChoices button{justify-content:flex-start;text-align:left;padding:0;overflow:hidden;font-size:1rem}
+.walkChoices .art{width:110px;height:72px;border-radius:0}
+.walkChoices .art:before{min-width:110px}
+.walkOpts label{padding:9px}
+body.walking header,body.walking main,body.walking #updateApp{display:none}
+.hero .primary.walkstart{white-space:nowrap}
+.walkentry{width:100%;margin-bottom:22px;background:var(--soft);color:var(--green);border-color:transparent;padding:16px}
+@media(max-width:800px),(max-height:520px){
+ .explorer{--pad:12px}
+ .wtop{gap:5px}
+ .wtop button{padding:7px 11px;font-size:12px;min-height:44px}
+ .wgoal,.explorer .wmap{top:calc(max(env(safe-area-inset-top),var(--pad)) + 53px)}
+ .wgoal{padding:10px 13px;max-width:min(223px,61%);border-radius:12px}
+ .wgoal strong{font-size:19px}.wsub{font-size:9px;letter-spacing:.7px}.wgoal small{font-size:11px}
+ .explorer .wmap{width:92px}
+ .stick{width:108px;height:108px}
+ .wkeys{display:none}
+ .wactions{min-width:0;width:174px}
+ .wactions button{font-size:13px;padding:9px;min-height:44px}
+ .explorer .wgo{font-size:13px;min-height:50px}
+ .wtoast{bottom:155px}
+ .wtop button:first-child span{display:none}
+ .wtop button:first-child{min-width:44px;font-size:20px}
+}
+@media(max-height:520px){.stick{width:90px;height:90px}.wgoal small,.wbar{display:none}.wgoal strong{margin-bottom:0}.wtoast{bottom:15px;max-width:40%}}
+@media(max-width:375px){.wtop button{padding:7px}.explorer [data-w=help]{min-width:42px}.hero .walkstart svg{display:none}}
+.mosques{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0 24px}
+.mosques .mosque{display:flex;justify-content:flex-start;gap:12px;padding:12px 16px 12px 10px;text-align:left;background:linear-gradient(115deg,#f2dfbc,#fff9ed);border:1px solid #193e3115;color:#133d35;border-radius:20px;min-height:100px;font-size:clamp(15px,1.4vw,19px);transition:transform .22s}
+.mosques .mosque:nth-child(2){background:linear-gradient(115deg,#bce1d6,#f6fff6)}
+.mosques .mosque:nth-child(3){background:linear-gradient(115deg,#bad6e7,#f8fbff)}
+.mosques .mosque:hover{transform:translateY(-3px);box-shadow:0 8px 18px #0d453319}
+.mosques .mosque svg{width:30%;max-width:100px;height:auto;flex-shrink:0;stroke:none}
+.mosques small{color:#456258;font:700 11px Jakarta,system-ui;text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px;display:block}
+.mosques i{margin-left:auto;font:22px system-ui}
+.tourStops{display:grid;gap:8px;margin:14px 0 20px}
+.tourStops button{justify-content:space-between;background:#eaf4ef;color:#123d36;text-align:left}
+.tourStops button:after{content:'→'}
+@media(max-width:870px){.mosques .mosque{flex-direction:column;font-size:14px;text-align:center;padding:7px 4px 14px;gap:2px;border-radius:14px}.mosques{gap:7px}.mosques i{display:none}.mosques .mosque svg{width:70%;max-width:80px}.mosques small{font-size:10px;letter-spacing:.04em}.mosques span{line-height:1.25}}

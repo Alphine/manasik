@@ -6,14 +6,14 @@ def url(t,f):return 'data:'+t+';base64,'+b64encode((d/f).read_bytes()).decode()
 def module(f):return (d/f).read_text(encoding='utf-8')
 js=module('app.js').replace("await fetch('data.json').then(r=>r.json())",module('data.json')).replace('src="icon.svg"','src="'+url('image/svg+xml','icon.svg')+'"')
 js=js.split("if('serviceWorker'in navigator)")[0].replace("offline=false","offline=true")
-js=js.replace('Siap offline · beta 0.4','Versi portabel · beta 0.4').replace("Pasang ke layar utama melalui menu peramban.","Versi portabel. Simpan berkas ini untuk digunakan tanpa jaringan.").replace('<a class="portable" href="Manasik-3D.html" download>Unduh aplikasi offline (.html)</a>','')
+js=js.replace('Siap offline · beta 0.6','Versi portabel · beta 0.6').replace("Pasang ke layar utama melalui menu peramban.","Versi portabel. Simpan berkas ini untuk digunakan tanpa jaringan.").replace('<a class="portable" href="Manasik-3D.html" download>Unduh aplikasi offline (.html)</a>','')
 src="import * as T from '"+url('text/javascript','three.module.min.js')+"';\n"
-for f,exp in [('art','shortcuts,heading,art'),('journey','journey'),('engine','view,build'),('scenes','model'),('visit','createVisit'),('practice','practice')]:
+for f,exp in [('art','shortcuts,heading,art'),('journey','journey'),('engine','view,build'),('scenes','model'),('visit','createVisit'),('practice','practice'),('track','track,angle0,pass,spawn,tau'),('light','illuminate'),('courts','tours,court'),('perspective','perspective'),('landscape','landscape'),('walk','explore')]:
  code=re.sub('^import .*','',module(f+'.js'),flags=re.M).replace('export ','').replace("await import('./visit.js')","{createVisit}")
  src+='const {'+exp+'}=(()=>{'+code+'\nreturn {'+exp+'}})();\n'
-src+=re.sub('^import .*','',js,flags=re.M)
+src+=re.sub('^import .*','',js,flags=re.M).replace("import('./walk.js')","Promise.resolve({explore})")
 html=module('index.html')
-css='\n'.join(module(n+'.css') for n in ['style','polish','visit','friendly'])
+css='\n'.join(module(n+'.css') for n in ['style','polish','visit','friendly','walk'])
 for name,mime in [('weave.svg','image/svg+xml'),('scenes.webp','image/webp'),('hero.webp','image/webp'),('jakarta.woff2','font/woff2'),('naskh.woff2','font/woff2')]:
  if name.endswith('.webp'):
   key=name.split('.')[0]

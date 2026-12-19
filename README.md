@@ -1,4 +1,4 @@
-# Manasik Interaktif 0.4 · Beta privat
+# Manasik Interaktif 0.6 · Beta privat
 
 Demo: https://basyid.dev/manasik/ (konfigurasi nginx: `deploy/nginx-manasik.conf`)
 
@@ -10,7 +10,7 @@ Paket Deploy berisi kode aplikasi statis lengkap pada tingkat teratas. Untuk pak
 2. Ekstrak isi Deploy langsung di direktori itu. Pastikan index.html sejajar dengan sw.js, data.json, dan semua aset. Hapus arsip ZIP dari hosting setelah ekstraksi. Gunakan alamat HTTPS yang diakhiri garis miring, misalnya https://domain-anda.id/manasik/.
 3. Aktifkan pembatasan akses di hosting bila ingin tetap privat. Salinan ini tidak menyertakan login ChatGPT. Pada server biasa semua berkas web dapat dibaca pengunjung yang memperoleh akses.
 4. Tidak memerlukan Node, PHP, MySQL, API key atau CDN untuk pemakaian. Pastikan .js disajikan sebagai JavaScript, .json sebagai application/json, dan .woff2 sebagai font/woff2. Hindari aturan CMS yang mengarahkan semua aset ke halaman HTML. Gunakan validasi ulang HTTP untuk sw.js dan index.html.
-5. Cek judul Beta 0.4 di Tentang, tombol Coba Tawaf 3D, pilihan 2D, doa terkait, dan penyimpanan setelah muat ulang. Tunggu indikator Siap offline sebelum menguji tanpa jaringan. Menjalankan index.html melalui file lokal tidak didukung. Buka Manasik-3D.html untuk penggunaan langsung tanpa server. Progres berasal dari penyimpanan per browser dan origin, dapat berbeda pada versi file lokal. Pindah domain tidak memindahkan catatan.
+5. Cek judul Beta 0.6 di Tentang, tombol Jelajah 3D, pilihan 2D, doa terkait, dan penyimpanan setelah muat ulang. Tunggu indikator Siap offline sebelum menguji tanpa jaringan. Menjalankan index.html melalui file lokal tidak didukung. Buka Manasik-3D.html untuk penggunaan langsung tanpa server. Progres berasal dari penyimpanan per browser dan origin, dapat berbeda pada versi file lokal. Pindah domain tidak memindahkan catatan.
 
 ## Pengembangan
 
@@ -24,3 +24,23 @@ Paket Deploy berisi kode aplikasi statis lengkap pada tingkat teratas. Untuk pak
 ## Kesiapan materi
 
 Bahan untuk uji belajar, belum mendapat pengesahan dua peninjau. Periksa materi, hak penggunaan teks dan audio, serta aksesibilitas perangkat nyata sebelum digunakan untuk publik. Rekaman audio belum disediakan. Posisi model, jarak, dan durasi gerak bersifat ilustratif. Tanyakan kasus ibadah khusus kepada pembimbing.
+
+## Jelajah 3D
+
+Pilih Jelajah 3D di beranda. Ketuk peta untuk memilih Mataf, Shafa–Marwa atau Mina. Pilih hari sebelum membuka Mina. Menu ☰ memuat opsi jelajah bebas, senja, tampilan jamaah dan jalur bantu. Progres latihan tersimpan terpisah dari latihan sebelumnya dan mode bebas.
+
+Gerakkan joystick atau tekan WASD atau tombol arah. Seret layar untuk menoleh, tekan V untuk mengubah kamera dan spasi untuk aksi utama. Jalan otomatis berhenti setelah satu putaran atau lintasan. Lontarkan setiap kerikil dengan tombol aksi. Model bersifat ilustratif. Browser tanpa WebGL2 menggunakan perender perangkat lunak dengan resolusi adaptif.
+
+Modul walk.js menangani interaksi, track.js menghitung pergerakan, landscape.js menyusun lingkungan dan perspective.js menggambar tampilan. Jalankan node test.mjs dan node verify.mjs untuk memeriksa aplikasi, kemudian python portable.py untuk membuat ulang berkas tunggal.
+
+## Tur pelataran 0.6
+
+Beranda dan Latihan 3D menyediakan kartu Masjidil Haram, Masjid Nabawi dan Masjid Al-Aqsa. Gunakan Info untuk memilih salah satu dari empat titik pandang per masjid. Tombol Kembali membuka titik sebelumnya. Ketuk peta untuk berpindah antara tur bebas dan latihan. Tur tidak menambah hitungan ibadah. Saat masuk kembali, tur membuka titik pandang terakhir. Semua lokasi berupa model eksterior ilustratif tanpa skala survei.
+
+courts.js memuat geometri dan informasi titik pandang. light.js mengatur material dan pantulan WebGL2. perspective.js menyediakan jalur CPU dengan bayangan statis dan resolusi lebih rendah saat bergerak. V-Ray tidak dibutuhkan. Uji di perangkat sasaran dengan WebGL2 aktif dan nonaktif sebelum peluncuran publik.
+
+Referensi arsitektur
+
+- [Masjidil Haram](https://saudipedia.com/en/grand-mosque)
+- [Masjid Nabawi](https://saudipedia.com/en/the-prophet%22s-mosque)
+- [Kompleks Al-Aqsa](https://visitpalestine.ps/destinations/jerusalem-2/jerusalem-religious-and-historical-sites/noble-sanctuary/)

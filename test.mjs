@@ -23,3 +23,58 @@ start(0);c('lap');start(1);start(0);assert.match(root.innerHTML,/Putaran 1 \/ 7/
 start(2);c('date',12);c('throw',0);c('date',11);assert.match(root.innerHTML,/0 \/ 21/)
 c('date',12);start(0);start(2);assert.match(root.innerHTML,/1 \/ 21/)
 console.log('Resume and separate day counters passed')
+
+import {angle0,track,spawn,pass,tau} from './dist/track.js'
+import {landscape} from './dist/landscape.js'
+{
+ const [x,z]=spawn(0,0), q={x,z,n:0,arc:0}
+ function walkAt(i){
+  const a=angle0-i*tau/360,X=8*Math.cos(a),Z=8*Math.sin(a)
+  assert(pass(0,X,Z))
+  track(0,q,X,Z)
+ }
+ for(let i=1;i<=280;i++)walkAt(i)
+ for(let i=279;i>=0;i--)walkAt(i)
+ for(let i=1;i<=2520;i++){walkAt(i);assert.equal(q.n,Math.floor(i/360))}
+ assert(!pass(0,0,0)&&!pass(0,5.6,-1)&&!pass(0,0,-5))
+ q.n=0
+ for(let i=1;i<=7;i++){
+  const end=i%2?15:-15
+  track(1,q,end*.99,0);assert.equal(q.n,i-1)
+  track(1,q,end,0);track(1,q,end,0);assert.equal(q.n,i)
+ }
+ assert(!pass(1,16,0)&&!pass(2,0,2))
+ for(let m of [0,1,2])for(let one of [true,false]){
+  assert(pass(m,...spawn(m,0,one)))
+  const l=landscape(m,one,!one)
+  l.animate(1,true)
+  l.scene.traverse(o=>{if(o.geometry)assert(o.geometry.attributes.position.array.every(Number.isFinite))})
+ }
+ console.log('Jelajah 3D OK')
+}
+
+import {tours} from './dist/courts.js'
+import {illuminate} from './dist/light.js'
+import * as Three from './dist/three.module.min.js'
+assert.equal(tours.length,3)
+for(const [k,[name,city,short,points]] of tours.entries()){
+ const m=k+3
+ assert.equal(points.length,4)
+ for(const [title,x,z,X,Z,info] of points){
+  assert(pass(m,x,z),title)
+  assert(!pass(m,100,100))
+  assert(info.length&&Math.hypot(X-x,Z-z)>0)
+ }
+ const L=landscape(m,false,true)
+ L.animate(1,true)
+ L.scene.traverse(o=>{if(o.geometry)assert(o.geometry.attributes.position.array.every(Number.isFinite))})
+ const gpu={shadowMap:{},setRenderTarget(){},render(){}}
+ const light=illuminate(L.scene,gpu,false)
+ const shader={...Three.ShaderLib.standard,uniforms:{}}
+ L.scene.children[0].material.onBeforeCompile(shader)
+ assert(shader.fragmentShader.includes('metalnessFactor=.69*gild;'))
+ assert(shader.fragmentShader.includes('outgoingLight=mix'))
+ light.render(new Three.PerspectiveCamera(),800,500)
+ light.dispose()
+}
+console.log('12 viewpoints, mesh buffers and material setup OK')

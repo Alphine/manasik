@@ -1,5 +1,5 @@
 import {build} from './engine.js'
-export function model(mode,one=false,ifrad=false){
+export function model(mode,one=false,ifrad=false,walk=false){
 const B=build(),{box,drum,ring,tri,quad}=B,pi=Math.PI,tau=2*pi,iv=0xfff8e8,gold=0xe0ad54,brass=0xae7438,teal=0x087264,sea=0x27bb92,stone=0xd9c7aa,coal=0x202329,white=0xfffdfa
 const disc=(x,z,r,s=1,y=.011,c=0xd8cfc2)=>drum(x,y,z,r,.001,c,48,r,s)
 function arrow(x,z,a,size=.6){
@@ -74,9 +74,9 @@ function kaaba(x,y,z,k){
  drum(x+3.13*k,y+1*k,z+3.38*k,.15*k,.49*k,coal,10)
 }
 if(mode===0){
- arcade(-14,18,3.8,5);arcade(-14,18,3.8,5,5.3)
+ if(!walk){arcade(-14,18,3.8,5);arcade(-14,18,3.8,5,5.3)
  box(0,0,-15.7,74,11,.4,0x918675)
- tower(-13,-13);tower(13,-13)
+ tower(-13,-13);tower(13,-13)}
  for(let r=10;r<=24;r+=2)ring(0,.009,0,r,.045,0xc7bda6)
  disc(-.65,.4,5.85,.88);disc(-.35,.2,5,.94,.016,0xbeb5a6)
  quad([-3, .023,-3.25],[-7,.023,-.9],[-7,.023,5.6],[2.9,.023,3.25],0xb4ac9e,1)
@@ -88,14 +88,14 @@ if(mode===0){
  }
  disc(5.5,-1,1.23,.72)
  for(let [y,r,h,c,t] of [[0,.79,.39,iv,.79],[.39,.6,1.54,gold,.6],[1.94,.68,.18,brass,.68],[2.12,.61,.63,gold,.13]])drum(5.6,y,-1,r,h,c,8,t)
- const start=Math.atan2(3.25,3)
+ if(!walk){const start=Math.atan2(3.25,3)
  ring(0,.034,0,8.69,1.38,0xb6ded1);ring(0,.052,0,8.73,.058,teal);ring(0,.052,0,7.34,.058,teal)
  for(let j=0;j<16;j++){let a=start-j*tau/16;arrow(8*Math.cos(a),8*Math.sin(a),a-pi/2)}
- box(6.7*Math.cos(start),.085,6.7*Math.sin(start),4.4,.022,.12,brass,start)
+ box(6.7*Math.cos(start),.085,6.7*Math.sin(start),4.4,.022,.12,brass,start)}
 }
 if(mode===1){
- arcade(-4.5,14,3.4);arcade(-10,16,3.4,8)
- box(0,0,-11,65,10,.2,0x9d917d)
+ if(!walk){arcade(-4.5,14,3.4);arcade(-10,16,3.4,8)
+ box(0,0,-11,65,10,.2,0x9d917d)}
  for(let side of [-1,1]){
   box(0,.02,side*2.55,33,.02,.25,gold)
   box(0,.01,side*2.91,33,.04,.12,teal)
