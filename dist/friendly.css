@@ -1,0 +1,150 @@
+@font-face{font-family:Jakarta;src:url(jakarta.woff2) format("woff2");font-display:swap;font-weight:200 800}
+body{font-family:Jakarta,system-ui,sans-serif;line-height:1.6}
+body:not(.dark){--bg:#f8f9f6;--line:#dfe8e1}
+button{font-weight:650;letter-spacing:-.2px}
+button:disabled{opacity:.38;cursor:default}
+button svg{flex-shrink:0}
+.brand{letter-spacing:-.8px}
+header>div{min-height:74px}
+nav button{font-size:.88rem;padding:10px 13px}
+.hero{padding:32px 42px 17px}
+.hero .primary,.hero .ghost{margin-top:19px;font-size:.95rem;gap:9px}
+.hero .ghost{background:#0a3535a6;border-color:#ffffff7a}
+.hero p{max-width:415px}
+.hero .configure{color:#e5f5ee;background:none;border:0;padding:5px 1px;gap:8px;font-size:.8rem;font-weight:550;margin:4px 0 0;min-height:42px}
+.hero .configure:hover{color:#ffde92;text-decoration:underline}
+.configure svg{width:17px}
+.hero h1{font-weight:550;margin-bottom:8px;font-size:clamp(2.45rem,4.1vw,3.45rem)}
+.section{margin:21px 0 12px}
+.shortcuts{gap:17px;margin-bottom:24px}
+.shortcuts .shortcut{display:grid;grid-template-columns:1fr auto;padding:0 0 15px;gap:0;border:1px solid var(--line);box-shadow:0 6px 14px #153e3410;background:var(--paper)}
+.shortcuts .shortcut .art{aspect-ratio:2.4;width:100%;grid-column:1/-1;margin-bottom:14px}
+.shortcuts .shortcut .art:before{width:100%;min-width:0}
+.shortcuts .shortcut:hover{border-color:#88b4a7}
+.shortcuts .cardname{padding-left:18px;font-size:1.07rem}
+.shortcuts .launch{border-radius:50%;background:var(--soft);width:39px;height:39px;margin-right:14px}
+.shortcuts .launch svg{width:22px;height:22px}
+.shortcuts .shortcut:hover .launch{color:white;background:#056657}
+.shortcuts .cardname small{font-size:.81rem;margin-top:5px}
+.front3d{top:11px;left:12px;letter-spacing:1px;background:#073d36e6;padding:5px 9px}
+.rail .on{border-color:#91c8b5}
+.chooseDay{display:none}
+.sequence,.coachhead,.viewbar,.filters{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sequence{border-block:1px solid var(--line)}
+.sequence button{font-size:.85rem;color:var(--green);padding:6px 0}
+.filters input{flex:3;min-width:205px}
+.filters select{flex:1;min-width:180px;min-height:55px}
+dialog{padding:0 24px 20px}
+dialog::backdrop{background:#001c189c}
+dialog>.between{position:sticky;top:0;background:var(--paper);padding:14px 0 10px;z-index:2;margin:0}
+dialog>.between button{background:var(--bg);border-radius:50%;min-width:46px}
+dialog .art{height:113px}
+.learnfoot{position:sticky;bottom:-20px;background:var(--paper);padding:13px 0 16px;border-top:1px solid var(--line)}
+.learnfoot .primary{flex:1}
+.try3d,.openPrayer{background:var(--soft);color:var(--green);border-color:transparent}
+body:has(dialog[open]){overflow:hidden}
+.guided.sim,.guided.sim:has(.visit){max-width:1160px;margin:auto;padding:22px 24px 26px}
+.coachhead{margin-bottom:18px}
+.coachhead button{border:none;background:var(--bg);min-width:104px}
+.coachhead h2{margin:0;font-size:1.9rem}
+.viewbar{padding:15px 0 18px;border-top:1px solid var(--line)}
+.lesson{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(295px,1fr);gap:24px;align-items:start}
+.modelbox,.instructions{min-width:0}
+.modelbox{position:sticky;top:12px}
+.livecount{font-size:1rem;display:grid;gap:10px;line-height:1.5}
+.livecount:not(:empty){margin:0 0 15px}
+.sim .livecount strong{font-size:1rem}
+.guided .world{height:clamp(325px,43vh,465px)}
+.guided .map{max-height:480px}
+.guided .visit{border-radius:16px}
+.guided .cam button{font-size:.84rem;padding:8px 12px;min-height:46px}
+.guided .caption{margin:2px 0 5px}
+.instructions{display:flex;flex-direction:column;gap:13px;background:var(--bg);border:1px solid var(--line);border-radius:17px;padding:20px;line-height:1.65;font-size:.94rem}
+.instructions h3{font-family:Georgia,serif;font-size:1.35rem;letter-spacing:-.45px;margin:0}
+.instructions .row{gap:6px}
+.instructions .row.wrap button{flex:1;min-width:44%;padding:9px 5px;font-size:.83rem}
+.instructions .row:has([data-a^="p:throw"]) button{min-width:100%;font-size:.94rem}
+.instructions button.primary{font-size:.96rem}
+.instructions .notice{font-size:.9rem}
+.instructions .notice[draggable]{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;padding:10px;gap:6px}
+.instructions .notice[draggable] .end{display:none}
+.instructions .notice[draggable] button{padding:0;min-width:40px;font-size:1.1rem}
+.instructions #feedback:empty{display:none}
+.guided:has(.playing) .instructions button{opacity:.48;pointer-events:none}
+.guided .cam [data-c=pause]{background:#095f51;color:white}
+#updateApp{position:fixed;bottom:90px;right:4%;padding:12px 15px;background:var(--paper);border:1px solid var(--line);box-shadow:0 8px 32px #09242029;border-radius:15px;display:flex;gap:12px;align-items:center;max-width:92%;z-index:5}
+#updateApp button{background:#056257;color:white}
+.large .lesson{display:block}
+.large .modelbox{position:static;margin-bottom:18px}
+.large .shortcuts .shortcut{display:block}
+.large .learnfoot,.large dialog>.between{position:static}
+.large .instructions .notice[draggable]{display:flex;flex-wrap:wrap}
+@media(max-width:1030px){
+ nav button{font-size:.74rem;padding:10px 7px}
+ .hero p{max-width:47%}
+ .shortcuts{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+ .shortcuts .cardname{font-size:.93rem;padding-left:10px}
+ .shortcuts .launch{width:30px;height:30px;margin-right:9px}
+ .shortcuts .cardname small{font-size:.72rem}
+ .shortcuts .shortcut .art{aspect-ratio:1.85}
+ .lesson{gap:15px}
+ .guided.sim,.guided.sim:has(.visit){padding:15px}
+ .instructions{padding:14px}
+}
+@media(max-width:850px){
+ .lesson{display:block}
+ .modelbox{position:static}
+ .instructions{margin-top:14px}
+ .guided .world{height:335px}
+ .instructions .row:has([data-a^="p:throw"]) button{min-width:27%}
+ .instructions .row:has([data-a^="p:date:"]) button{min-width:21%}
+}
+@media(max-width:760px){
+ header>div{min-height:64px}
+ nav{box-shadow:0 -4px 20px #10242208}
+ nav button{font-size:.68rem;gap:4px;padding:7px 4px;letter-spacing:-.2px}
+ .hero{padding:144px 18px 9px;background-position:center,79% top}
+ .hero h1{font-size:2.22rem}
+ .hero p{max-width:100%;font-size:.86rem}
+ .hero .row{gap:7px}
+ .hero .primary,.hero .ghost{flex:1;margin-top:14px;font-size:.82rem;padding:10px 6px;gap:6px;min-height:48px}
+ .hero .configure{font-size:.77rem}
+ .section{margin:16px 0 10px}
+ .section h2{font-size:1.45rem}
+ .shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:18px}
+ .shortcuts .shortcut{padding-bottom:12px;border-radius:16px}
+ .shortcuts .shortcut .art{aspect-ratio:2.12;margin-bottom:11px}
+ .shortcuts .launch{display:grid;width:26px;height:26px;margin-right:7px;background:none}
+ .shortcuts .launch svg{width:19px;height:19px}
+ .front3d{font-size:.61rem;top:6px;left:6px;padding:3px 6px}
+ .shortcuts .cardname{font-size:.88rem;padding-left:10px}
+ .chooseDay{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:7px;margin:17px 0 10px;scroll-margin-top:12px}
+ .chooseDay button{font-size:1.5rem;padding:0}
+ .chooseDay select{font-weight:650;font-size:.86rem}
+ .layout .rail{display:none}
+ .guided.sim,.guided.sim:has(.visit){padding:0;border:0;background:transparent;box-shadow:none}
+ .guided .coachhead{margin:0 0 10px}
+ .coachhead button{font-size:.8rem;padding:8px;min-width:0;background:var(--paper);border:1px solid var(--line)}
+ .coachhead h2{font-size:1.28rem}
+ .guided .viewbar{padding:0 0 11px;border:0}
+ .guided .switch{gap:1px;flex:1}
+ .guided .switch button,.guided .openPrayer{font-size:.76rem;padding:6px 8px;gap:5px}
+ .guided .openPrayer{min-height:52px}
+ .guided .openPrayer svg{width:17px}
+ .sim .livecount strong{font-size:.89rem}
+ .livecount:not(:empty){margin-bottom:10px;gap:6px}
+ .guided .world{height:clamp(230px,32svh,330px)}
+ .guided .cam{padding:5px 3px;gap:3px}
+ .guided .cam button{padding:5px 8px;min-width:42px;min-height:43px;font-size:.74rem}
+ .guided .caption{font-size:.7rem;padding:2px 4px 5px}
+ .instructions{background:var(--paper);padding:13px;margin-top:10px;gap:10px;font-size:.9rem}
+ .instructions h3{font-size:1.17rem}
+ .instructions .row.wrap button{font-size:.74rem}
+ dialog{padding:0 15px 18px}
+ dialog h2{font-size:1.3rem}
+ dialog>.between{padding:10px 0}
+ .learnfoot{bottom:-18px;gap:7px}
+ .learnfoot button{font-size:.8rem;padding:9px 10px;gap:6px}
+ .filters input,.filters select{min-width:100%}
+}
+@media(max-width:360px){.shortcuts .launch,.hero .primary svg,.guided .openPrayer svg{display:none}.coachhead h2{font-size:1.14rem}.hero .primary,.hero .ghost{font-size:.76rem}.shortcuts .cardname{font-size:.81rem}nav button{font-size:.63rem}}

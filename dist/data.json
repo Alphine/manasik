@@ -1,0 +1,664 @@
+{
+ "doa": [
+  [
+   "D-01",
+   "Talbiyah, setelah berihram sampai mulai melontar jumrah Aqabah; tidak dibaca saat thawaf dan sa’i",
+   "Al-Bukhari 1549, Muslim 1184. Shahih. Rujukan penjelas: Rumaysho"
+  ],
+  [
+   "D-02",
+   "Niat di miqat",
+   "Shahih Muslim, Kitab al-Hajj (nomor cek). Lafal niat diucapkan bersamaan talbiyah, tidak ada lafal “nawaitu”"
+  ],
+  [
+   "D-03",
+   "Bagi yang khawatir terhalang menyelesaikan manasik (isytirath)",
+   "Al-Bukhari 5089, Muslim 1207 (cek). Shahih"
+  ],
+  [
+   "D-04",
+   "Doa safar, saat berangkat",
+   "Muslim 1342 (cek). Shahih"
+  ],
+  [
+   "D-05",
+   "Saat berpisah menjelang safar: musafir kepada yang ditinggalkan, dan yang mukim kepada musafir",
+   "Musafir kepada yang ditinggalkan: Ibnu Majah 2825, dishahihkan Al-Albani menurut IslamQA (daring). Yang mukim kepada musafir: At-Tirmidzi 3443, shahih menurut IslamQA (daring). Penjelasan: Rumaysho"
+  ],
+  [
+   "D-06",
+   "Masuk masjid, termasuk Masjidil Haram (tidak ada doa khusus Masjidil Haram)",
+   "Muslim 713 dan Abu Dawud 466 (daring). Abu Dawud 466 dinilai shahih oleh Al-Albani menurut IslamQA (Shahih Abu Daud 485); sebagian penilai menyebutnya hasan, peninjau menetapkan"
+  ],
+  [
+   "D-07",
+   "Tiap kali sejajar atau menghadap Hajar Aswad saat thawaf",
+   "Al-Bukhari 1613 (takbir dan isyarat). “Bismillah” adalah atsar Ibnu Umar: label atsar, Rumaysho"
+  ],
+  [
+   "D-08",
+   "Antara Rukun Yamani dan Hajar Aswad",
+   "Abu Dawud 1892, dinilai hasan oleh Al-Albani menurut IslamQA (IslamQA, Bekal Islam); QS. Al-Baqarah 201"
+  ],
+  [
+   "D-09",
+   "Sepanjang thawaf selain di D-07 dan D-08",
+   "Al-Qur’an dan hadits tentang dzikir; Rumaysho: berdzikir dan berdoa secara lirih"
+  ],
+  [
+   "D-10",
+   "Setelah thawaf, di belakang Maqam Ibrahim",
+   "QS. Al-Baqarah 125; Muslim 1218"
+  ],
+  [
+   "D-11",
+   "Mendekati bukit Shafa (dibaca sekali)",
+   "QS. Al-Baqarah 158; Muslim 1218 (Rumaysho)"
+  ],
+  [
+   "D-12",
+   "Di atas Shafa dan di atas Marwa, menghadap Ka’bah; tiga kali dengan doa di sela-sela",
+   "Muslim 1218. Shahih. Dibaca 3 kali dengan doa bebas di sela (Rumaysho)"
+  ],
+  [
+   "D-13",
+   "Antara Shafa dan Marwa",
+   "IslamQA: tidak ada doa khusus di tiap lintasan. Atsar “Rabbighfir warham...” menunggu penilaian peninjau"
+  ],
+  [
+   "D-14",
+   "Wukuf di Arafah, 9 Dzulhijjah",
+   "At-Tirmidzi 3585 (daring), hasan menurut Al-Albani; sebagian penilai mendhaifkannya, peninjau menetapkan. Hari Arafah: Firanda"
+  ],
+  [
+   "D-15",
+   "Muzdalifah, setelah subuh sampai langit menguning",
+   "Muslim 1218; QS. Al-Baqarah 198; Bekal Islam"
+  ],
+  [
+   "D-16",
+   "Setiap lemparan kerikil jumrah",
+   "Muslim 1218; Al-Bukhari 1750 (cek). Shahih"
+  ],
+  [
+   "D-17",
+   "Setelah jumrah sughra dan wustha, berdiri menghadap kiblat dan berdoa lama dengan mengangkat tangan",
+   "Al-Bukhari 1751 dan 1752 (cek) dari Ibnu Umar. Shahih"
+  ],
+  [
+   "D-18",
+   "Menyembelih hadyu",
+   "Muslim 1966 (cek), tentang penyembelihan oleh Nabi. Penambahan “Allahumma minka wa laka”: menunggu penilaian peninjau"
+  ],
+  [
+   "D-19",
+   "Hari-hari tasyriq",
+   "QS. Al-Baqarah 203"
+  ],
+  [
+   "D-20",
+   "Kembali dari perjalanan",
+   "Al-Bukhari 1797 dan Muslim 1344 (cek). Shahih"
+  ]
+ ],
+ "exclude": [
+  [
+   "X-01",
+   "Tujuh doa berbeda untuk putaran pertama sampai ketujuh thawaf (dan doa tertentu tiap lintasan sa’i)",
+   "Tidak ada dalil dari Nabi; sering memberatkan jamaah (Rumaysho, IslamQA)",
+   "Final: tidak dimuat"
+  ],
+  [
+   "X-02",
+   "Membaca doa thawaf bersama-sama dipimpin pemandu",
+   "Tidak pernah diajarkan Nabi (Rumaysho)",
+   "Final: tidak dimuat"
+  ],
+  [
+   "X-03",
+   "Doa khusus saat pertama melihat Ka’bah (“Allahumma zid hadzal bait...”)",
+   "Riwayatnya perlu dinilai peninjau; sampai ada keputusan tidak dimuat sebagai sunnah",
+   "Menunggu peninjau"
+  ],
+  [
+   "X-04",
+   "Doa khusus saat minum zamzam dengan lafal tertentu",
+   "Dalil umum tentang keutamaan zamzam ada, tetapi lafal doa tertentu perlu dinilai peninjau",
+   "Menunggu peninjau"
+  ],
+  [
+   "X-05",
+   "“Allahummaj’alhu hajjan mabruran...” saat melontar",
+   "Riwayat lafal ini perlu dinilai peninjau; takbir pada tiap kerikil adalah yang shahih",
+   "Menunggu peninjau"
+  ],
+  [
+   "X-06",
+   "Doa awal thawaf “Allahumma imanan bika...”",
+   "Dimuat di sebagian buku dan situs; derajat riwayatnya perlu diperiksa penuh sebelum dipakai",
+   "Menunggu peninjau"
+  ]
+ ],
+ "rules": [
+  [
+   "Memotong atau mencabut rambut dan bulu badan",
+   "Semua",
+   "QS. Al-Baqarah 196",
+   "Fidyah adza"
+  ],
+  [
+   "Memotong kuku",
+   "Semua",
+   "Qiyas pada larangan rambut; sebagian ulama berbeda (khilaf)",
+   "Fidyah adza menurut pendapat yang umum; ditinjau"
+  ],
+  [
+   "Memakai wewangian pada badan atau pakaian",
+   "Semua",
+   "Al-Bukhari 1542 dan Muslim 1177 (cek)",
+   "Fidyah"
+  ],
+  [
+   "Berburu atau membunuh hewan buruan darat",
+   "Semua",
+   "QS. Al-Ma’idah 95 sampai 96",
+   "Ganti ternak yang setimpal, atau memberi makan, atau puasa, menurut ayat"
+  ],
+  [
+   "Akad nikah, menikahkan, meminang",
+   "Semua",
+   "Muslim 1409 (cek)",
+   "Akad dipandang tidak sah menurut pendapat jumhur; tidak ada fidyah; Hanafiyah berbeda"
+  ],
+  [
+   "Jima’ dan pendahuluannya, perkataan kotor",
+   "Semua",
+   "QS. Al-Baqarah 197",
+   "Jima’ sebelum tahallul awal merusak haji menurut jumhur; rincian dirujuk ke ulama"
+  ],
+  [
+   "Fusuq dan jidal (berdebat)",
+   "Semua",
+   "QS. Al-Baqarah 197",
+   "Dosa; tidak ada fidyah"
+  ],
+  [
+   "Menutup kepala secara langsung",
+   "Laki-laki",
+   "Al-Bukhari 1542 dan Muslim 1177 (cek)",
+   "Fidyah; berteduh dengan payung atau tenda tidak termasuk"
+  ],
+  [
+   "Pakaian berjahit yang membentuk badan, dan khuf",
+   "Laki-laki",
+   "Al-Bukhari 1542 dan Muslim 1177 (cek)",
+   "Fidyah; sandal dipakai bila tidak ada pilihan lain, ketentuan khuf dirujuk ke ulama"
+  ]
+ ],
+ "refs": [
+  [
+   "Rumaysho: Ringkasan Panduan Haji (3), Rukun Haji",
+   "https://rumaysho.com/2637-ringkasan-panduan-haji-3-rukun-haji321.html"
+  ],
+  [
+   "Rumaysho: Ringkasan Panduan Haji (4), Wajib Haji",
+   "https://rumaysho.com/2639-ringkasan-panduan-haji-4-wajib-haji322.html"
+  ],
+  [
+   "Rumaysho: Ringkasan Panduan Haji (7), Amalan-Amalan Haji",
+   "https://rumaysho.com/2895-ringkasan-panduan-haji-7-amalan-amalan-haji.html"
+  ],
+  [
+   "Rumaysho: Ringkasan Panduan Haji (8), Kesalahan Seputar Haji",
+   "https://rumaysho.com/2897-ringkasan-panduan-haji-8-kesalahan-kesalahan-seputar-haji.html"
+  ],
+  [
+   "Rumaysho: Tata Cara Haji Rasulullah dari Hadits Jabir",
+   "https://rumaysho.com/36997-tata-cara-pelaksanaan-haji-rasulullah-secara-lengkap-dari-hadits-jabir.html"
+  ],
+  [
+   "Rumaysho: Tata Cara Pelaksanaan Umrah",
+   "https://rumaysho.com/2654-tata-cara-pelaksanaan-umrah333.html"
+  ],
+  [
+   "Rumaysho: Panduan Umrah Ringkas (2)",
+   "https://rumaysho.com/5810-panduan-umrah-2.html"
+  ],
+  [
+   "Rumaysho: Hal-Hal yang Diwajibkan dalam Thowaf",
+   "https://rumaysho.com/2579-hal-hal-yang-diwajibkan-dalam-thowaf242.html"
+  ],
+  [
+   "Rumaysho: Sunnah-Sunnah Thowaf",
+   "https://rumaysho.com/2653-sunnah-sunnah-thowaf332.html"
+  ],
+  [
+   "Rumaysho: Ucapan Talbiyah dan Aturannya",
+   "https://rumaysho.com/36927-ucapan-talbiyah-maksud-dan-aturan-pengucapannya-untuk-jamaah-haji-dan-umrah.html"
+  ],
+  [
+   "Rumaysho: Tiga Jenis Haji",
+   "https://rumaysho.com/36915-tiga-jenis-haji-qiran-tamattu-dan-ifrad-manakah-yang-dilakukan-nabi.html"
+  ],
+  [
+   "Rumaysho: Kapan Disebut Sudah Tahallul Awal",
+   "https://rumaysho.com/37119-kapan-disebut-sudah-tahallul-awal-bagi-jamaah-haji.html"
+  ],
+  [
+   "Rumaysho: Doa untuk Orang yang Hendak Pergi Haji",
+   "https://rumaysho.com/3639-do-a-untuk-orang-yang-hendak-pergi-haji.html"
+  ],
+  [
+   "Firanda: Nasehat bagi Jama’ah Haji",
+   "https://firanda.com/nasehat-bagi-jama-ah-haji/"
+  ],
+  [
+   "Firanda: Hari Arofah",
+   "https://firanda.com/hari-arofah/"
+  ],
+  [
+   "Bekal Islam (Firanda): Thowaf",
+   "https://bekalislam.firanda.com/3033-thowaf.html"
+  ],
+  [
+   "Bekal Islam (Firanda): Muzdalifah",
+   "https://bekalislam.firanda.com/9239-muzdalifah-2.html"
+  ],
+  [
+   "Bekal Islam (Firanda): Thawaf Ifaadhah",
+   "https://bekalislam.firanda.com/9252-thawaf-ifaadhah.html"
+  ],
+  [
+   "Bekal Islam (Firanda): Thowaf Ifadhoh dan Thowaf Wada’",
+   "https://bekalislam.firanda.com/3057-bolehkah-menggabungkan-thowaf-ifadhoh-dengan-thowaf-wadaa.html"
+  ],
+  [
+   "IslamQA: Doa selama umrah",
+   "https://islamqa.info/id/downloads/answers/34744"
+  ]
+ ],
+ "keywords": [
+  "لبيك اللهم labbaikallahumma",
+  "عمرة حجا labbaika",
+  "محلي mahilli",
+  "سفر safar",
+  "استودعكم astawdi",
+  "افتح افتح لي allahummaftah",
+  "الله أكبر allahu akbar",
+  "ربنا آتنا rabbana atina",
+  "طواف tawaf",
+  "مقام إبراهيم maqam",
+  "الصفا والمروة innash shafa",
+  "لا إله إلا الله الصفا المروة la ilaha illallah",
+  "السعي sai",
+  "عرفة la ilaha illallah",
+  "مزدلفة",
+  "الله أكبر allahu akbar",
+  "جمرة",
+  "بسم الله bismillah",
+  "تشريق",
+  "آيبون ayibuna"
+ ],
+ "readings": [
+  {
+   "title": "Talbiyah",
+   "context": "Seruan memenuhi panggilan Allah sesudah berniat ihram. Untuk umrah hingga memulai tawaf. Untuk haji hingga mulai melontar Aqabah.",
+   "sources": [
+    "bukhari:1549",
+    "muslim:1184a",
+    "bukhari:1685"
+   ],
+   "verses": [
+    [
+     "لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ",
+     "Labbaika Allāhumma labbaik. Labbaika lā syarīka laka labbaik. Innal-ḥamda wan-ni‘mata laka wal-mulk, lā syarīka lak.",
+     "Aku memenuhi panggilan-Mu, ya Allah, aku memenuhi panggilan-Mu. Tiada sekutu bagi-Mu. Segala pujian, nikmat, dan kerajaan adalah milik-Mu. Tiada sekutu bagi-Mu.",
+     ""
+    ]
+   ]
+  },
+  {
+   "title": "Memulai ihram di miqat",
+   "context": "Niat ada di hati. Ini contoh talbiyah sesuai ibadah yang dimulai. Untuk tamattu’, mulailah dengan umrah, lalu niatkan haji saat memasuki ihram haji. Lafaz qiran terdapat pada Muslim 1232a.",
+   "sources": [
+    "muslim:1232a",
+    "bukhari:1562"
+   ],
+   "verses": [
+    [
+     "لَبَّيْكَ عُمْرَةً",
+     "Labbaika ‘umratan.",
+     "Aku memenuhi panggilan-Mu untuk umrah.",
+     "Umrah"
+    ],
+    [
+     "لَبَّيْكَ حَجًّا",
+     "Labbaika ḥajjan.",
+     "Aku memenuhi panggilan-Mu untuk haji.",
+     "Haji"
+    ],
+    [
+     "لَبَّيْكَ عُمْرَةً وَحَجًّا",
+     "Labbaika ‘umratan wa ḥajjan.",
+     "Aku memenuhi panggilan-Mu untuk umrah dan haji.",
+     "Qiran"
+    ]
+   ]
+  },
+  {
+   "title": "Jika khawatir terhalang",
+   "context": "Isytirath adalah syarat saat mulai ihram bagi yang mengkhawatirkan hambatan menyelesaikan ibadah.",
+   "sources": [
+    "bukhari:5089"
+   ],
+   "verses": [
+    [
+     "اللَّهُمَّ مَحِلِّي حَيْثُ حَبَسْتَنِي",
+     "Allāhumma maḥillī ḥaitsu ḥabastanī.",
+     "Ya Allah, tempatku mengakhiri ihram adalah tempat Engkau menahanku.",
+     ""
+    ]
+   ]
+  },
+  {
+   "title": "Doa perjalanan",
+   "context": "Saat menaiki kendaraan untuk bepergian, baca takbir tiga kali lalu doa berikut.",
+   "sources": [
+    "muslim:1342",
+    "43:13",
+    "43:14"
+   ],
+   "verses": [
+    [
+     "اللَّهُ أَكْبَرُ",
+     "Allāhu akbar.",
+     "Allah Mahabesar.",
+     "Takbir tiga kali"
+    ],
+    [
+     "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ",
+     "Subḥānalladzī sakhkhara lanā hādzā wa mā kunnā lahū muqrinīn. Wa innā ilā rabbinā lamunqalibūn.",
+     "Mahasuci Dia yang menundukkan kendaraan ini bagi kami, padahal kami tidak mampu menguasainya. Sungguh, kami akan kembali kepada Tuhan kami.",
+     ""
+    ],
+    [
+     "اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ",
+     "Allāhumma innā nas’aluka fī safarinā hādzal-birra wat-taqwā, wa minal-‘amali mā tarḍā. Allāhumma hawwin ‘alainā safaranā hādzā waṭwi ‘annā bu‘dah.",
+     "Ya Allah, kami memohon kebaikan, ketakwaan, dan amal yang Engkau ridai dalam perjalanan ini. Mudahkanlah perjalanan kami dan dekatkanlah jaraknya.",
+     ""
+    ],
+    [
+     "اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ وَالْخَلِيفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ وَكَآبَةِ الْمَنْظَرِ وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ",
+     "Allāhumma antash-shāḥibu fis-safari wal-khalīfatu fil-ahl. Allāhumma innī a‘ūdzu bika min wa‘tsā’is-safar, wa ka’ābatil-manẓar, wa sū’il-munqalabi fil-māli wal-ahl.",
+     "Ya Allah, Engkaulah pendamping dalam perjalanan dan penjaga keluarga yang ditinggalkan. Aku berlindung kepada-Mu dari beratnya perjalanan, pemandangan yang menyedihkan, serta keadaan buruk pada harta dan keluarga saat pulang.",
+     ""
+    ]
+   ]
+  },
+  {
+   "title": "Berpamitan sebelum safar",
+   "context": "Pilih bacaan sesuai siapa yang berpamitan. Penilaian riwayat mengikuti draf dan perlu ditinjau.",
+   "sources": [
+    "ibnmajah:2825",
+    "tirmidhi:3443"
+   ],
+   "verses": [
+    [
+     "أَسْتَوْدِعُكُمُ اللَّهَ الَّذِي لَا تَضِيعُ وَدَائِعُهُ",
+     "Astaudi‘ukumullāhalladzī lā taḍī‘u wadā’i‘uh.",
+     "Aku menitipkan kalian kepada Allah yang tidak pernah menyia-nyiakan titipan-Nya.",
+     "Yang berangkat"
+    ],
+    [
+     "أَسْتَوْدِعُ اللَّهَ دِينَكَ وَأَمَانَتَكَ وَخَوَاتِيمَ عَمَلِكَ",
+     "Astaudi‘ullāha dīnaka wa amānataka wa khawātīma ‘amalik.",
+     "Aku menitipkan kepada Allah agamamu, amanahmu, dan akhir amalmu.",
+     "Yang mengantar"
+    ]
+   ]
+  },
+  {
+   "title": "Masuk masjid",
+   "context": "Doa masuk masjid juga berlaku di Masjidil Haram. Dua riwayat berikut disajikan terpisah.",
+   "sources": [
+    "muslim:713a",
+    "abudawud:466"
+   ],
+   "verses": [
+    [
+     "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+     "Allāhummaftaḥ lī abwāba raḥmatik.",
+     "Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu.",
+     "Muslim 713a"
+    ],
+    [
+     "أَعُوذُ بِاللَّهِ الْعَظِيمِ وَبِوَجْهِهِ الْكَرِيمِ وَسُلْطَانِهِ الْقَدِيمِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+     "A‘ūdzu billāhil-‘aẓīm, wa biwajhihil-karīm, wa sulṭānihil-qadīm, minasy-syaiṭānir-rajīm.",
+     "Aku berlindung kepada Allah Yang Mahaagung, dengan wajah-Nya yang mulia dan kekuasaan-Nya yang azali, dari setan yang terkutuk.",
+     "Abu Dawud 466"
+    ]
+   ]
+  },
+  {
+   "title": "Sejajar Hajar Aswad",
+   "context": "Bertakbir saat sejajar Hajar Aswad dalam tawaf. Bila tidak bisa menyentuhnya, beri isyarat tanpa berdesakan.",
+   "sources": [
+    "bukhari:1613"
+   ],
+   "verses": [
+    [
+     "اللَّهُ أَكْبَرُ",
+     "Allāhu akbar.",
+     "Allah Mahabesar.",
+     ""
+    ]
+   ]
+  },
+  {
+   "title": "Rukun Yamani ke Hajar Aswad",
+   "context": "Doa Al-Qur’an. Penggunaannya di antara kedua sudut ini diriwayatkan Abu Dawud.",
+   "sources": [
+    "2:201",
+    "abudawud:1892"
+   ],
+   "verses": [
+    [
+     "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+     "Rabbanā ātinā fid-dunyā ḥasanatan wa fil-ākhirati ḥasanatan wa qinā ‘adzāban-nār.",
+     "Wahai Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, serta lindungi kami dari siksa neraka.",
+     ""
+    ]
+   ]
+  },
+  {
+   "title": "Sepanjang tawaf",
+   "context": "Berdoalah dengan lirih, berdzikir, atau membaca Al-Qur’an. Tidak ada tujuh doa berbeda yang ditetapkan untuk masing-masing putaran. D-07 dan D-08 terkait tempat, bukan nomor putaran.",
+   "sources": [
+    "muslim:1218a",
+    "2:201"
+   ],
+   "verses": []
+  },
+  {
+   "title": "Mendekati Maqam Ibrahim",
+   "context": "Setelah tawaf, baca penggalan ayat berikut. Salat dua rakaat di belakang Maqam bila memungkinkan. Dalam riwayat Jabir disebut surah Al-Kafirun dan Al-Ikhlas setelah Al-Fatihah.",
+   "sources": [
+    "2:125",
+    "muslim:1218a",
+    "109:1",
+    "112:1"
+   ],
+   "verses": [
+    [
+     "وَاتَّخِذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى",
+     "Wattakhidzū mim maqāmi Ibrāhīma muṣallā.",
+     "Jadikanlah sebagian Maqam Ibrahim sebagai tempat salat.",
+     ""
+    ]
+   ]
+  },
+  {
+   "title": "Mendekati Shafa",
+   "context": "Pada awal sa’i, baca penggalan ayat ini ketika mendekati Shafa, lalu ucapan berikut. Tidak perlu diulang pada setiap lintasan.",
+   "sources": [
+    "2:158",
+    "muslim:1218a"
+   ],
+   "verses": [
+    [
+     "إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ",
+     "Innaṣ-ṣafā wal-marwata min sya‘ā’irillāh.",
+     "Sesungguhnya Shafa dan Marwa termasuk syiar-syiar Allah.",
+     ""
+    ],
+    [
+     "أَبْدَأُ بِمَا بَدَأَ اللَّهُ بِهِ",
+     "Abda’u bimā bada’allāhu bih.",
+     "Aku memulai dengan apa yang Allah mulai.",
+     ""
+    ]
+   ]
+  },
+  {
+   "title": "Dzikir di Shafa dan Marwa",
+   "context": "Menghadap kiblat, agungkan dan esakan Allah. Ulangi rangkaian dzikir tiga kali dengan doa pribadi di sela-selanya. Hadits Jabir menyebut takbir tanpa merinci jumlah takbir tersendiri dalam redaksi ini.",
+   "sources": [
+    "muslim:1218a"
+   ],
+   "verses": [
+    [
+     "اللَّهُ أَكْبَرُ",
+     "Allāhu akbar.",
+     "Allah Mahabesar.",
+     ""
+    ],
+    [
+     "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ",
+     "Lā ilāha illallāhu waḥdahū lā syarīka lah, lahul-mulku wa lahul-ḥamdu wa huwa ‘alā kulli syai’in qadīr. Lā ilāha illallāhu waḥdah, anjaza wa‘dah, wa naṣara ‘abdah, wa hazamal-aḥzāba waḥdah.",
+     "Tidak ada sesembahan yang berhak disembah selain Allah semata, tanpa sekutu. Milik-Nya kerajaan dan segala pujian. Dia Mahakuasa atas segala sesuatu. Tidak ada sesembahan yang berhak disembah selain Allah semata. Dia menepati janji-Nya, menolong hamba-Nya, dan mengalahkan pasukan sekutu sendirian.",
+     ""
+    ]
+   ]
+  },
+  {
+   "title": "Di sepanjang lintasan sa’i",
+   "context": "Perbanyak dzikir dan doa pribadi. Tidak ada lafal khusus yang ditetapkan untuk setiap lintasan. Gunakan bahasa yang Anda pahami.",
+   "sources": [
+    "muslim:1218a"
+   ],
+   "verses": []
+  },
+  {
+   "title": "Wukuf di Arafah",
+   "context": "Perbanyak doa menghadap kiblat. Tahlil berikut memiliki dasar sahih sebagai dzikir umum. Penilaian riwayat yang mengaitkannya secara khusus dengan Arafah berbeda. At-Tirmidzi 3585 dinilai daif dalam edisi Darussalam, sedangkan draf mengutip penilaian hasan Al-Albani.",
+   "sources": [
+    "bukhari:3293",
+    "muslim:1218a",
+    "tirmidhi:3585"
+   ],
+   "verses": [
+    [
+     "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+     "Lā ilāha illallāhu waḥdahū lā syarīka lah, lahul-mulku wa lahul-ḥamdu wa huwa ‘alā kulli syai’in qadīr.",
+     "Tidak ada sesembahan yang berhak disembah selain Allah semata, tanpa sekutu bagi-Nya. Milik-Nya kerajaan dan segala pujian. Dia Mahakuasa atas segala sesuatu.",
+     ""
+    ]
+   ]
+  },
+  {
+   "title": "Muzdalifah setelah Subuh",
+   "context": "Menghadap kiblat, bertakbir, bertahlil, mengesakan Allah, dan berdoa hingga terang sebelum matahari terbit. Tidak ditentukan satu rangkaian lafal. Berikut contoh dzikir umum.",
+   "sources": [
+    "2:198",
+    "muslim:1218a"
+   ],
+   "verses": [
+    [
+     "اللَّهُ أَكْبَرُ",
+     "Allāhu akbar.",
+     "Allah Mahabesar.",
+     ""
+    ],
+    [
+     "لَا إِلَهَ إِلَّا اللَّهُ",
+     "Lā ilāha illallāh.",
+     "Tidak ada sesembahan yang berhak disembah selain Allah.",
+     ""
+    ]
+   ]
+  },
+  {
+   "title": "Saat melontar jumrah",
+   "context": "Bertakbir pada setiap lemparan. Lontarkan satu kerikil setiap kali, tujuh kali pada setiap jumrah.",
+   "sources": [
+    "muslim:1218a",
+    "bukhari:1751"
+   ],
+   "verses": [
+    [
+     "اللَّهُ أَكْبَرُ",
+     "Allāhu akbar.",
+     "Allah Mahabesar.",
+     ""
+    ]
+   ]
+  },
+  {
+   "title": "Sesudah Sughra dan Wustha",
+   "context": "Setelah masing-masing dari dua jumrah pertama, menjauh dari arus jamaah, menghadap kiblat, mengangkat tangan, dan berdoa lama. Tidak ada lafal baku. Setelah Kubra, tidak berhenti khusus untuk berdoa.",
+   "sources": [
+    "bukhari:1751",
+    "bukhari:1752"
+   ],
+   "verses": []
+  },
+  {
+   "title": "Saat menyembelih hadyu",
+   "context": "Untuk orang yang melakukan penyembelihan. Riwayat Muslim menyebut penyebutan nama Allah dan takbir saat penyembelihan kurban. Ikuti penyelenggara resmi.",
+   "sources": [
+    "muslim:1966a",
+    "22:36"
+   ],
+   "verses": [
+    [
+     "بِسْمِ اللَّهِ وَاللَّهُ أَكْبَرُ",
+     "Bismillāhi wallāhu akbar.",
+     "Dengan nama Allah, Allah Mahabesar.",
+     ""
+    ]
+   ]
+  },
+  {
+   "title": "Hari-hari Tasyriq",
+   "context": "Perbanyak mengingat Allah pada 11–13 Dzulhijjah. Ini contoh takbir umum. Ayat tersebut tidak menentukan satu rumusan atau hitungan khusus.",
+   "sources": [
+    "2:203",
+    "muslim:1141a"
+   ],
+   "verses": [
+    [
+     "اللَّهُ أَكْبَرُ",
+     "Allāhu akbar.",
+     "Allah Mahabesar.",
+     ""
+    ]
+   ]
+  },
+  {
+   "title": "Pulang dari perjalanan",
+   "context": "Baca kembali doa perjalanan D-04 dengan tambahan berikut ketika kembali.",
+   "sources": [
+    "muslim:1342",
+    "bukhari:1797"
+   ],
+   "verses": [
+    [
+     "آيِبُونَ تَائِبُونَ عَابِدُونَ لِرَبِّنَا حَامِدُونَ",
+     "Āyibūna tā’ibūna ‘ābidūna lirabbinā ḥāmidūn.",
+     "Kami kembali, bertobat, beribadah, dan memuji Tuhan kami.",
+     ""
+    ]
+   ]
+  }
+ ]
+}

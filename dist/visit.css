@@ -1,0 +1,40 @@
+.visit{border:1px solid var(--line);border-radius:19px;overflow:hidden;background:var(--paper);min-width:0}
+.world{width:100%;height:clamp(300px,44vh,485px);position:relative;overflow:hidden;background:#eee7d7}
+.world canvas,.pins{width:100%;height:100%;display:block;position:absolute;inset:0;touch-action:none;cursor:grab}
+.world canvas:active{cursor:grabbing}
+.pins,.player,.hud{pointer-events:none;user-select:none}
+.pins span,.hud{position:absolute;padding:5px 10px;border-radius:9px;font:bold 12px/1.4 system-ui;white-space:nowrap;background:#fffdf4f5;color:#184539;box-shadow:0 3px 14px #3d382532;border:1px solid #9a845c44;transform:translate(-50%,-50%)}
+.pins .current{background:#086959;color:white}
+.hud{left:50%;bottom:10px;transform:translateX(-50%);color:white;background:#0c3935e8;font-weight:500;white-space:normal;width:max-content;max-width:96%;text-align:center}
+.player{position:absolute;top:0;left:0;width:18px;height:18px;border-radius:50%;border:3px solid white;background:#007159;box-shadow:0 0 0 5px #03ab8a55,0 4px 10px #00453455}
+.pebble{background:#523f36;width:13px;height:13px;border:2px solid white;box-shadow:0 4px 8px #402c2177}
+.cam,.switch{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.cam{justify-content:center;padding:10px 4px 0}
+.cam button,.switch button,.sim .switch button{min-height:44px;padding:7px 13px;font-size:.87rem}
+button[hidden]{display:none}.caption{text-align:center;padding:9px 6px;font-size:.76rem}
+.switch{background:var(--soft);padding:4px;border-radius:14px;width:fit-content}
+.switch button{background:transparent;border:0}
+.switch .on,.switch .on:hover{background:#006655;color:white}
+.sim:has(.playing) button[data-a^="p:lap"],.sim:has(.playing) button[data-a^="p:throw"]{opacity:.55;pointer-events:none}
+.sim:has(.visit){max-width:980px}
+.sim:has(.visit) .pagehead{padding:15px 21px}
+.sim:has(.visit) .pagehead p{display:none}
+.sim:has(.visit) .pagehead h2{font-size:1.65rem;margin:0}
+.sim:has(.visit) .primary{min-height:48px}
+.front3d{position:absolute;left:9px;top:9px;display:flex;align-items:center;background:#09362ce0;color:white;font:bold .68rem system-ui;padding:4px 7px;border-radius:7px;letter-spacing:.08em}
+.visit .cam button{min-width:44px}
+@media(max-width:650px){.world{height:310px}.pins span{font-size:10px;padding:4px 5px}.cam button,.sim .switch button{font-size:.78rem;padding:6px 8px}.sim .row .switch{order:3;width:100%}.switch button{flex:1}.sim .cam{gap:3px}.hud{font-size:11px}.sim .cam button{padding:6px 8px}.sim:has(.visit) .pagehead{display:none}}
+@font-face{font-family:Naskh;src:url(naskh.woff2) format('woff2');font-display:swap}
+.reading .arabic{font-family:Naskh,serif;font-size:2rem;line-height:2;margin:12px 0;color:var(--ink);text-align:right;overflow-wrap:normal;word-break:normal}
+.reading{padding:5px 1px}.reading small{margin-bottom:12px}.reading article{border-top:1px solid var(--line);padding:15px 0 5px}.roman{color:var(--green);font-weight:550}
+.refs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}.refs a{padding:10px;background:var(--soft);border-radius:11px;font-size:.88rem}
+dialog details{padding:12px}
+.sim .stack{min-width:0}
+@media(max-width:600px){.reading .arabic{font-size:1.76rem;overflow-wrap:anywhere}.sim{grid-template-columns:minmax(0,1fr)}.visit .cam button{min-height:44px}}
+.visit+.row button{flex:1}.sim .visit+.primary{width:100%}.sim .visit+.row{gap:6px}
+.sim .visit+.row button{font-size:.86rem;padding:9px 5px}
+.playing .player{will-change:transform}
+@media(max-width:650px){.sim:has(.visit) .row button{line-height:1.3}.sim:has(.visit) .row:has([data-a^="p:date:"]) button{flex-basis:22%;padding:4px;font-size:.72rem}.sim:has(.visit) .visit+.row button{font-size:.77rem}.world{height:265px}.visit .caption{padding:5px 2px}.sim:has(.visit){gap:9px}}
+.portable{display:block;width:fit-content;padding:13px 18px;background:#086453;color:white;border-radius:12px;font-weight:600;margin:10px 0;text-decoration:none}
+.hud.corner{left:10px;bottom:9px;transform:none;font-size:11px}
+@media(max-width:650px){.hud.corner{bottom:4px;left:4px;font-size:10px;padding:3px 6px}.pins span{font-size:10px;padding:3px 4px}}
