@@ -1,4 +1,5 @@
 import {photos} from './photos.js'
+import {photoZoom} from './zoom.js'
 import {clientToken} from './mapillary-config.js'
 import {itinerary} from './pilgrimage.js'
 import {atlas} from './atlas.js'
@@ -79,6 +80,7 @@ export function realView({initial=1,point=0,close,simulate}){
    image.onclick=()=>image.classList.toggle('rvlarge')
    message(pano?'Panorama datar · WebGL diperlukan untuk berputar':'Ketuk foto untuk memperbesar')
   }
+  if(!live&&!pano)return photoZoom(stage,f,message)
   if(!M)return fallback()
   try{
    const gl=M.isSupported()
@@ -89,7 +91,7 @@ export function realView({initial=1,point=0,close,simulate}){
    fit()
    if(!gl&&!live&&window.ResizeObserver){watch=new ResizeObserver(fit);watch.observe(stage)}
    const options=live?{accessToken:sessionToken||clientToken}:{dataProvider:photoProvider(M,f,itinerary[i][4][j])}
-   viewer=new M.Viewer({...options,container:mount,imageTiling:live,renderMode:pano?1:0,component:{cover:false,attribution:live,bearing:false,sequence:false,direction:live,keyboard:false,zoom:gl,fallback:{image:true,navigation:false}}})
+   viewer=new M.Viewer({...options,container:mount,imageTiling:live,renderMode:pano?1:0,component:{cover:false,attribution:live,bearing:false,sequence:false,direction:live,keyboard:false,zoom:gl,fallback:{image:!gl,navigation:false}}})
    timeout=setTimeout(fallback,16000)
    viewer.moveTo(f.id).then(()=>{
     if(seq!==epoch||!viewer)return
